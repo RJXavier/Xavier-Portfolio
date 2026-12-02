@@ -1,41 +1,10 @@
-# xavier. — Aqua Remix portfolio
+# xavier. — chrome retro portfolio
 
-A one-page portfolio for Xavier Rozario, built with **Next.js 15**, **React 19** and **TypeScript**.
+My one-page portfolio, built with **Next.js 15**, **React 19** and **TypeScript**. I designed this from every personal memory and experience of mine growing up from the early 2000s.
 The look mixes Y2K gel and glass (pearly buttons, chrome, translucent cards) with bits of cybercore and vaporwave.
 Fonts are Zen Dots, Nunito, Silkscreen, VT323 (the flip phone screen) and Caveat (the polaroid handwriting), bundled through Fontsource so the build doesn't need the internet.
 
-![The hero: a chrome polaroid next to "hi, i'm xavier."](docs/screenshots/hero.webp)
-
-## Screenshots
-
-| Intro | On a phone |
-|---|---|
-| <img src="docs/screenshots/intro.webp" alt="Intro screen: the polaroid over the dark chrome video" width="560"> | <img src="docs/screenshots/mobile.webp" alt="The hero on a phone-sized screen" width="220"> |
-
-<details open>
-<summary><b>Every section</b></summary>
-
-**Stack:** skills on tinted glass memory cards
-![Tech stack section](docs/screenshots/stack.webp)
-
-**Projects:** digicams with filters
-![Projects section](docs/screenshots/projects.webp)
-
-**Journey:** the transit map and its ticket
-![Journey section](docs/screenshots/journey.webp)
-
-**Certifications:** the CD shelf
-![Certifications section](docs/screenshots/certs.webp)
-
-**Milestones:** awards as receipts
-![Milestones section](docs/screenshots/milestones.webp)
-
-**Contact:** the flip phone, opened
-![Contact section](docs/screenshots/contact.webp)
-
-</details>
-
-Screenshots are in `docs/screenshots/`, taken at 1440 px wide (the phone one at 390 px).
+![The hero: a chrome polaroid next to "hi, i'm xavier."](docs/screenshots/intro.webp)
 
 ## Sections
 
@@ -84,7 +53,3 @@ Every word on the site is in **`lib/portfolio.ts`**: profile, skills, projects, 
 | `components/site/*` | One file per section, plus `Intro`, `PolaroidPrint` (the photo in its polaroid frame), `ChromeVideo` (the looping chrome video, recoloured), `Background` (a frosted copy of the video), `Nav` and `Reveal` |
 | `lib/motion.ts` | Small shared helpers: reduced-motion checks, section scrolling, the polaroid "developed" flag and the Tab trap for pop-ups |
 | `lib/portfolio.ts` | The content |
-
-Animations switch off for visitors who have "reduce motion" turned on. To see the intro again, press the power button in the top bar.
-
-The chrome video (`public/video/chrome-loop.mp4`) is only downloaded when it will play: never with "reduce motion" or a data saver on, and the background copy waits until the intro has gone. The gradient behind it shows until then.
