@@ -1,34 +1,32 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import "@fontsource/zen-dots";
+import "@fontsource/unbounded/400.css";
+import "@fontsource/unbounded/600.css";
+import "@fontsource/unbounded/800.css";
 import "@fontsource/nunito/400.css";
 import "@fontsource/nunito/600.css";
 import "@fontsource/nunito/800.css";
-import "@fontsource/silkscreen";
-import "@fontsource/vt323"; // flip phone screen in the contact section
-import "@fontsource/caveat/600.css"; // handwriting on the hero polaroid
-import "./globals.css";
+import "./liquid.css";
 
 export const metadata: Metadata = {
   title: "xavier. | Raj Xavier Rozario",
   description:
-    "Portfolio of Xavier Rozario, IT and data graduate: projects, skills, certifications and experience.",
+    "Portfolio of Raj Xavier Rozario, software engineer, IT support and data analyst: projects, skills, certifications and experience.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#8fd3f7" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
 
-// Runs before the page paints: if the intro was already played this session, hide it straight away.
-const introCheck = `try{if(sessionStorage.getItem("xavier-intro-seen")==="1")document.documentElement.classList.add("intro-seen")}catch(e){}`;
+// Runs before the page paints: skip the splash if it already played this tab session (add ?intro to replay it).
+const splashCheck = `try{var q=location.search.indexOf("intro")>-1;if(q)sessionStorage.removeItem("xavier-splash-seen");if(sessionStorage.getItem("xavier-splash-seen")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("splash-seen","entered")}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introCheck }} />
-        {/* Without JavaScript: skip the intro, show everything that would normally animate in, and hide the
-            flip phone (it can't open or send without scripts; the email / GitHub / LinkedIn links beside it still work). */}
+        <script dangerouslySetInnerHTML={{ __html: splashCheck }} />
+        {/* Without JavaScript: no splash, everything visible, plain frosted panels instead of WebGL glass. */}
         <noscript>
-          <style>{`.intro{display:none}.reveal{opacity:1;transform:none}.contact-phone{display:none}`}</style>
+          <style>{`.splash,.actor{display:none}html{overflow:auto}body{overflow:auto}main,.nav{opacity:1!important}main{transform:none!important}.hero-noscript{display:block!important}[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}.glass{background:rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.5)}`}</style>
         </noscript>
       </head>
       <body>

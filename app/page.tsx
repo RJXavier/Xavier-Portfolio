@@ -1,22 +1,18 @@
-import Background from "@/components/site/Background";
-import Intro from "@/components/site/Intro";
-import Nav from "@/components/site/Nav";
-import Hero from "@/components/site/Hero";
-import Stack from "@/components/site/Stack";
-import Projects from "@/components/site/Projects";
-import Journey from "@/components/site/Journey";
-import Certs from "@/components/site/Certs";
-import Milestones from "@/components/site/Milestones";
-import Contact from "@/components/site/Contact";
-import Footer from "@/components/site/Footer";
+import LiquidShell from "@/components/liquid/LiquidShell";
+import Nav from "@/components/liquid/sections/Nav";
+import Hero from "@/components/liquid/sections/Hero";
+import Stack from "@/components/liquid/sections/Stack";
+import Projects from "@/components/liquid/sections/Projects";
+import Journey from "@/components/liquid/sections/Journey";
+import Certs from "@/components/liquid/sections/Certs";
+import Milestones from "@/components/liquid/sections/Milestones";
+import Contact from "@/components/liquid/sections/Contact";
 
 export default function Page() {
   return (
-    <>
-      <Background />
-      <Intro />
+    <LiquidShell>
       <Nav />
-      <main>
+      <main data-glass-fade>
         <Hero />
         <Stack />
         <Projects />
@@ -25,7 +21,6 @@ export default function Page() {
         <Milestones />
         <Contact />
       </main>
-      <Footer />
-    </>
+    </LiquidShell>
   );
 }

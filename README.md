@@ -1,10 +1,10 @@
-# xavier. — chrome retro portfolio
+# xavier. — liquid portfolio
 
-My one-page portfolio, built with **Next.js 15**, **React 19** and **TypeScript**. I designed this from every personal memory and experience of mine growing up from the early 2000s.
-The look mixes Y2K gel and glass (pearly buttons, chrome, translucent cards) with bits of cybercore and vaporwave.
-Fonts are Zen Dots, Nunito, Silkscreen, VT323 (the flip phone screen) and Caveat (the polaroid handwriting), bundled through Fontsource so the build doesn't need the internet.
+My one-page portfolio, built with **Next.js 15**, **React 19** and **TypeScript**.
+Everything sits on a moving shader-gradient background. My name and portrait are drawn in liquid metal, and the buttons and panels are refracting liquid glass.
+The hero is laid out like a gig poster on grid paper. Fonts are Unbounded and Nunito, bundled through Fontsource so the build doesn't need the internet.
 
-![The hero: a chrome polaroid next to "hi, i'm xavier."](docs/screenshots/intro.webp)
+![The splash screen: peeling a sticker, flinging the liquid-metal portrait, then entering as the name, portrait and stickers fly onto the hero poster](docs/intro.gif)
 
 ## Sections
 
@@ -12,15 +12,17 @@ Top to bottom:
 
 | Section | What it is |
 |---|---|
-| Intro | Your polaroid drops in over the looping chrome video and develops like an instant photo. Tap the photo (or hit Enter) to lift it away into the site. Shown once per browser session |
-| Top bar | A glass bar: a power button that switches the page off like an old TV and replays the intro, the name, and a numbered list of sections that highlights the one you are on (folds into a menu on smaller screens) |
-| Hero | Your photo in a taped polaroid. Tap it to flip it over to your stats and the "view work" / "say hi" buttons |
-| Stack | Skills grouped onto tinted glass memory cards |
-| Projects | Digicams with filters (latest, apps, games, ai & research, web, all): click a screen or ▶ play to flip it to the links |
-| Journey | A transit map: study and work run down the main line, volunteering branches off as side quests. Click a stop to see its ticket |
-| Certifications | CD covers, synced with LinkedIn: pick a case and its disc slides out with the tracklist, credential ID and verify link |
-| Milestones | Awards printed as receipts: "open" shows the full story |
-| Contact | A flip phone: click it open, write a message and send it as an email draft. The keypad also links to email, GitHub and LinkedIn, and keys 4–6 drop in a ready-made opener |
+| Splash | A sheet of stickers on grid paper between two scrolling tapes ("open to work" and "welcome to my portfolio"). Peel the role stickers and the "hire me" badge off and stick them anywhere. Grab the portrait and fling it: it stretches and springs back, and its metal rim ripples. Entering flies the name, portrait and stickers onto their spots in the hero. Shown once per tab session (add `?intro` to the URL to see it again) |
+| Top bar | A glass pill: home, the sections (the one you're on is highlighted), and replay, which goes back to the splash |
+| Hero | The gig poster: the full name in liquid metal running off both edges, the portrait stamped over it, the roles as glass stickers, a spinning "hire me" badge and a ribbon of skills |
+| Stack | Two bands of skills that drift in opposite directions and tilt as you scroll |
+| Work | Scrolling down slides a row of glass project cards sideways. On phones it's a swipeable row |
+| Journey | Two timelines, education & work and volunteering, with a glass rail that fills as you scroll |
+| Certifications | A list, plus a glass panel showing the one you pick |
+| Milestones | Cards that pin and pile up as you scroll |
+| Contact | "contact me." in liquid metal, the email, and glass drops for copying the email, LinkedIn, GitHub and the résumé |
+
+With reduced motion turned on, the splash is skipped and the page holds still.
 
 ## Run it
 
@@ -38,18 +40,24 @@ Open http://localhost:3000. For a production build: `npm run build` then `npm st
 Every word on the site is in **`lib/portfolio.ts`**: profile, skills, projects, journey, certifications and milestones.
 
 - **Photo:** put it in `public/images/` (e.g. `public/images/profile.jpg`) and set `photo: "/images/profile.jpg"` in `PROFILE`.
+- **Roles:** `role` in `PROFILE`, separated by ` · `. Each one becomes a sticker.
 - **Résumé button:** put `resume.pdf` in `public/` and set `resume: "/resume.pdf"`. The button stays hidden until you do.
-- **Project screenshots:** they live in `public/images/projects/` and were made from the screenshots in each GitHub repo. Add `image: "/images/projects/name.jpg"` to a project to show one.
-- **Projects order:** newest first. The "latest" filter shows the first `LATEST_COUNT` (6).
-- **Links:** a link with an empty `href` shows as "coming soon" instead of a dead link.
-- **Journey:** keep the years in date order, oldest first. `status` is `"done"`, `"now"` (still going) or `"side"` (volunteering).
+- **Project screenshots:** they live in `public/images/projects/`. Add `image: "/images/projects/name.webp"` to a project to show one.
+- **Journey:** keep the years in date order, oldest first.
 
 ## How it's built
 
 | File | What it does |
 |---|---|
 | `app/page.tsx` | Puts the sections together |
-| `app/globals.css` | All the styling: colours, buttons, glass, animations, phone layout |
-| `components/site/*` | One file per section, plus `Intro`, `PolaroidPrint` (the photo in its polaroid frame), `ChromeVideo` (the looping chrome video, recoloured), `Background` (a frosted copy of the video), `Nav` and `Reveal` |
-| `lib/motion.ts` | Small shared helpers: reduced-motion checks, section scrolling, the polaroid "developed" flag and the Tab trap for pop-ups |
+| `app/liquid.css` | All the styling: layout, the poster, stickers, CSS glass, animations, phone layout |
+| `components/liquid/LiquidShell.tsx` | The background and glass layers, the splash, and the two "actors" (the metal name and the portrait). The actors are shared by the splash and the hero, so entering flies them across instead of swapping pages |
+| `components/liquid/SplashStickers.tsx` | The peelable stickers and their hand-off to the hero |
+| `components/liquid/LiquidMetal.tsx` | Text or a shape in liquid metal, which pours in when it appears |
+| `components/liquid/Glass.tsx` | An element drawn as liquid glass |
+| `components/liquid/GradientCanvas.tsx` | The [ShaderGradient](https://github.com/ruucm/shadergradient) background, with colours that ease between sections |
+| `components/liquid/sections/*` | One file per section |
+| `lib/liquid/metal.ts`, `poisson.worker.ts` | The liquid-metal shader and the worker that bevels shapes for it, from [paper-design/liquid-logo](https://github.com/paper-design/liquid-logo) (PolyForm Shield 1.0.0) |
+| `lib/liquid/glass.ts` | Liquid glass, ported from [liquid-glass-js](https://github.com/dashersw/liquid-glass-js) (MIT) onto one shared WebGL canvas |
+| `lib/liquid/ticker.ts`, `store.ts` | One animation loop for everything, and the shared state it reads |
 | `lib/portfolio.ts` | The content |

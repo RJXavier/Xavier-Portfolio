@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xavier. — silver &amp; white colour schemes</title>
+<style>
+:root { --ink: #15112b; --soft: rgba(21, 17, 43, 0.7); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f7f7f5; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
+.lede { max-width: 70ch; margin: 14px 0 0; color: var(--soft); }
+nav { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+nav a { padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; box-shadow: inset 0 0 0 1px rgba(21, 17, 43, 0.12); }
+nav a:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+section { margin-top: 72px; scroll-margin-top: 24px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 32px; margin-bottom: 18px; }
+h2 { margin: 0; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.02em; }
+.mood { margin: 4px 0 0; max-width: 60ch; color: var(--soft); }
+.swatches { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.swatches li { display: grid; justify-items: center; gap: 6px; font: 600 11px/1 ui-monospace, Consolas, monospace; color: var(--soft); }
+.swatches span { width: 44px; height: 44px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(21, 17, 43, 0.14); }
+.swatches .acc span { border-radius: 50%; }
+.shots { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 14px; }
+.shots figure { margin: 0; }
+.shots figure:first-child { grid-row: span 2; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 1px 0 rgba(21, 17, 43, 0.06), 0 22px 44px -30px rgba(30, 10, 60, 0.45); }
+figcaption { margin-top: 6px; font-size: 13px; color: var(--soft); }
+@media (max-width: 820px) { .shots { grid-template-columns: 1fr; } .shots figure:first-child { grid-row: auto; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Silver &amp; white colour schemes</h1>
+  <p class="lede">
+    Five palettes that pair white with silver, captured live. Beyond the background gradient and the accent, the coral tape becomes
+    brushed metal and some stickers become silver foil, so the chrome lettering and the droplet sit in a world of metal rather than
+    against pastels. Each shows the splash, the hero and the work section.
+  </p>
+  <nav>
+    <a href="#sterling">Sterling</a>
+    <a href="#chrome">Chrome &amp; coral</a>
+    <a href="#platinum">Platinum blue</a>
+    <a href="#champagne">Champagne silver</a>
+    <a href="#holo">Holo silver</a>
+  </nav>
+
+  <section id="sterling">
+    <header>
+      <div>
+        <h2>Sterling</h2>
+        <p class="mood">Pure white and cool silver, with brushed-steel tape and a silver-foil peel sticker. Ink is the only accent: monochrome and sharp.</p>
+      </div>
+      <ul class="swatches"><li><span style="background:#ffffff"></span>#ffffff</li><li><span style="background:#e8eaee"></span>#e8eaee</li><li><span style="background:#f4f5f7"></span>#f4f5f7</li><li><span style="background:#dcdfe5"></span>#dcdfe5</li><li class="acc"><span style="background:#15112b"></span>#15112b</li></ul>
+    </header>
+    <div class="shots">
+      <figure><img src="silver-schemes/sterling-2.jpg" alt="Sterling: the hero" width="1440" height="900"><figcaption>Hero</figcaption></figure>
+      <figure><img src="silver-schemes/sterling-1.jpg" alt="Sterling: the splash" width="1440" height="900" loading="lazy"><figcaption>Splash</figcaption></figure>
+      <figure><img src="silver-schemes/sterling-3.jpg" alt="Sterling: the work section" width="1440" height="900" loading="lazy"><figcaption>Work</figcaption></figure>
+    </div>
+  </section>
+  <section id="chrome">
+    <header>
+      <div>
+        <h2>Chrome &amp; coral</h2>
+        <p class="mood">The same silver and white, but the coral stays on the stickers and stars. Keeps today's warmth as a single hot accent.</p>
+      </div>
+      <ul class="swatches"><li><span style="background:#ffffff"></span>#ffffff</li><li><span style="background:#eceef1"></span>#eceef1</li><li><span style="background:#f6f6f7"></span>#f6f6f7</li><li><span style="background:#e2e4e9"></span>#e2e4e9</li><li class="acc"><span style="background:#e2604a"></span>#e2604a</li></ul>
+    </header>
+    <div class="shots">
+      <figure><img src="silver-schemes/chrome-2.jpg" alt="Chrome &amp; coral: the hero" width="1440" height="900" loading="lazy"><figcaption>Hero</figcaption></figure>
+      <figure><img src="silver-schemes/chrome-1.jpg" alt="Chrome &amp; coral: the splash" width="1440" height="900" loading="lazy"><figcaption>Splash</figcaption></figure>
+      <figure><img src="silver-schemes/chrome-3.jpg" alt="Chrome &amp; coral: the work section" width="1440" height="900" loading="lazy"><figcaption>Work</figcaption></figure>
+    </div>
+  </section>
+  <section id="platinum">
+    <header>
+      <div>
+        <h2>Platinum blue</h2>
+        <p class="mood">Blue-tinged silver, with a cobalt peel sticker and a silver-foil contact sticker. Cool and techy.</p>
+      </div>
+      <ul class="swatches"><li><span style="background:#ffffff"></span>#ffffff</li><li><span style="background:#e5e9f0"></span>#e5e9f0</li><li><span style="background:#f2f4f8"></span>#f2f4f8</li><li><span style="background:#dbe1ea"></span>#dbe1ea</li><li class="acc"><span style="background:#2b46c4"></span>#2b46c4</li></ul>
+    </header>
+    <div class="shots">
+      <figure><img src="silver-schemes/platinum-2.jpg" alt="Platinum blue: the hero" width="1440" height="900" loading="lazy"><figcaption>Hero</figcaption></figure>
+      <figure><img src="silver-schemes/platinum-1.jpg" alt="Platinum blue: the splash" width="1440" height="900" loading="lazy"><figcaption>Splash</figcaption></figure>
+      <figure><img src="silver-schemes/platinum-3.jpg" alt="Platinum blue: the work section" width="1440" height="900" loading="lazy"><figcaption>Work</figcaption></figure>
+    </div>
+  </section>
+  <section id="champagne">
+    <header>
+      <div>
+        <h2>Champagne silver</h2>
+        <p class="mood">Warm, slightly golden silver, with near-black stickers and brushed champagne tape. The most premium of the five.</p>
+      </div>
+      <ul class="swatches"><li><span style="background:#fdfcfa"></span>#fdfcfa</li><li><span style="background:#ece9e4"></span>#ece9e4</li><li><span style="background:#f6f4f0"></span>#f6f4f0</li><li><span style="background:#e2dfda"></span>#e2dfda</li><li class="acc"><span style="background:#1d1a17"></span>#1d1a17</li></ul>
+    </header>
+    <div class="shots">
+      <figure><img src="silver-schemes/champagne-2.jpg" alt="Champagne silver: the hero" width="1440" height="900" loading="lazy"><figcaption>Hero</figcaption></figure>
+      <figure><img src="silver-schemes/champagne-1.jpg" alt="Champagne silver: the splash" width="1440" height="900" loading="lazy"><figcaption>Splash</figcaption></figure>
+      <figure><img src="silver-schemes/champagne-3.jpg" alt="Champagne silver: the work section" width="1440" height="900" loading="lazy"><figcaption>Work</figcaption></figure>
+    </div>
+  </section>
+  <section id="holo">
+    <header>
+      <div>
+        <h2>Holo silver</h2>
+        <p class="mood">Silver with a holographic sheen: lilac, aqua and pink flash across the tape and the foil stickers, with a violet accent.</p>
+      </div>
+      <ul class="swatches"><li><span style="background:#ffffff"></span>#ffffff</li><li><span style="background:#eceef3"></span>#eceef3</li><li><span style="background:#f3eef8"></span>#f3eef8</li><li><span style="background:#eaf4f3"></span>#eaf4f3</li><li class="acc"><span style="background:#7a5cff"></span>#7a5cff</li></ul>
+    </header>
+    <div class="shots">
+      <figure><img src="silver-schemes/holo-2.jpg" alt="Holo silver: the hero" width="1440" height="900" loading="lazy"><figcaption>Hero</figcaption></figure>
+      <figure><img src="silver-schemes/holo-1.jpg" alt="Holo silver: the splash" width="1440" height="900" loading="lazy"><figcaption>Splash</figcaption></figure>
+      <figure><img src="silver-schemes/holo-3.jpg" alt="Holo silver: the work section" width="1440" height="900" loading="lazy"><figcaption>Work</figcaption></figure>
+    </div>
+  </section>
+</main>
+</body>
+</html>
