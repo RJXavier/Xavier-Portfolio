@@ -18,11 +18,11 @@ export type Link = { label: string; href: string };
 export const PROFILE = {
   name: "Raj Xavier Rozario",
   short: "xavier", // used in the first section: "hi, i'm xavier."
-  role: "IT & data graduate",
+  role: "Software Engineer · IT Support · Data Analyst",
   location: "Sydney, NSW",
   status: "online & open to full-time roles",
   intro:
-    "Master of IT with an interest in writing software and analyzing data. I dip in AI, explore new tech, and build cool stuff.",
+    "Master of IT with Distinction from the UOW. I've built Django APIs and React dashboards, co-authored three deep learning papers, and developed various web and mobile apps.",
   photo: "/images/profile.jpg", // shown in the hero polaroid
   resume: "", // e.g. "/resume.pdf" — the button only shows once this is set
   email: "rajrozario2024@gmail.com",
@@ -34,14 +34,46 @@ export const PROFILE = {
 /* Tech stack                                                          */
 /* ------------------------------------------------------------------ */
 
-export const SKILLS: { title: string; tone: Tone; items: string[] }[] = [
-  { title: "Languages", tone: "aqua", items: ["Python", "Java", "Kotlin", "C#", "JavaScript", "SQL", "Bash", "PowerShell"] },
-  { title: "Web dev", tone: "pink", items: ["HTML & CSS", "Next.js", "React", "FastAPI", "REST APIs", "Microservices"] },
-  { title: "Data & AI", tone: "lime", items: ["Pandas", "NumPy", "scikit-learn", "TensorFlow", "PyTorch", "OpenCV", "Tableau", "Power BI"] },
-  { title: "Databases", tone: "lilac", items: ["MySQL", "Oracle DB", "SQLAlchemy", "SQLite / Room", "AWS"] },
-  { title: "IT support", tone: "teal", items: ["Windows", "Microsoft 365", "Troubleshooting", "User accounts & access", "PC setup", "Networking basics"] },
-  { title: "Tools", tone: "silver", items: ["Git", "Docker", "Android Studio", "Google Colab", "Figma", "Anaconda", "Adobe Creative Suite"] },
+export type SkillGroup = { title: string; items: string[] };
+
+/** The toolkit, in three kinds of work, each split into a few smaller groups. */
+export const SKILL_FAMILIES: { title: string; tone: Tone; blurb: string; groups: SkillGroup[] }[] = [
+  {
+    title: "Building software",
+    tone: "aqua",
+    blurb: "Web, mobile and game builds, from API to interface.",
+    groups: [
+      { title: "Languages", items: ["Python", "Java", "C#", "Kotlin", "JavaScript", "TypeScript"] },
+      { title: "Frameworks", items: ["React", "Next.js", "Django", "FastAPI", "REST APIs", "Jetpack Compose", "Unity", "Godot"] },
+      { title: "How I ship", items: ["Git & GitHub", "Unit testing", "Agile & Waterfall", "Jira", "Figma", "Android Studio"] },
+    ],
+  },
+  {
+    title: "Making sense of data",
+    tone: "pink",
+    blurb: "Cleaning, modelling and reporting on data.",
+    groups: [
+      { title: "Analysis & BI", items: ["SQL", "R", "Pandas", "NumPy", "Excel", "Power BI", "Tableau"] },
+      { title: "Machine learning", items: ["scikit-learn", "TensorFlow", "PyTorch", "OpenCV", "YOLO & CNNs", "Google Colab", "Anaconda"] },
+      { title: "Databases & big data", items: ["MySQL", "Oracle DB", "SQLAlchemy", "SQLite / Room", "Hadoop", "Spark", "Hive"] },
+    ],
+  },
+  {
+    title: "Supporting systems",
+    tone: "lime",
+    blurb: "Keeping people, devices and networks running.",
+    groups: [
+      { title: "Help desk", items: ["Troubleshooting", "Hardware setup", "Ticketing & remote support", "User access management", "Microsoft 365", "IT documentation"] },
+      { title: "Systems & networks", items: ["System administration", "Active Directory", "TCP/IP, DNS & DHCP", "Network security", "Hyper-V"] },
+      { title: "Platforms & scripting", items: ["Windows", "Linux", "macOS", "Bash", "PowerShell", "Docker", "AWS basics"] },
+    ],
+  },
 ];
+
+/** Every group on its own, flattened (for the tapes, ribbon and marquee), carrying its family's tone. */
+export const SKILLS: { title: string; tone: Tone; blurb: string; items: string[] }[] = SKILL_FAMILIES.flatMap((f) =>
+  f.groups.map((g) => ({ title: g.title, tone: f.tone, blurb: f.blurb, items: g.items })),
+);
 
 /* ------------------------------------------------------------------ */
 /* Projects (digicams) — newest first                                  */
@@ -58,7 +90,9 @@ export type Project = {
   tone: Tone;
   categories: Category[];
   badge?: string;
-  image?: string; // screenshot in public/images/projects/
+  image?: string; // wide screenshot in public/images/projects/
+  screens?: string[]; // phone screenshots, shown side by side in place of `image`
+  imageFit?: "cover" | "contain"; // contain for diagrams that mustn't be cropped
   summary: string; // shown on the flipped "playback" screen
   links: Link[];
 };
@@ -81,34 +115,18 @@ const GH = "https://github.com/RJXavier";
 // Synced with the public repos on github.com/RJXavier, December 2026 (most recently updated first).
 export const PROJECTS: Project[] = [
   {
-    id: "signvision",
-    title: "SignVision",
-    stack: "Python · TensorFlow · MobileNetV2 · BiLSTM",
-    role: "co-author · bachelor's capstone",
-    year: "2023",
-    tone: "pink",
-    categories: ["ai", "papers"],
-    badge: "publication",
-    image: "/images/projects/signvision.png",
-    summary:
-      "Recognises Bangla Sign Language words in video with a MobileNetV2 + BiLSTM model. The code behind our paper.",
-    links: [
-      { label: "paper", href: `${GH}/Bangla-Sign-Language-Recognition-Model/blob/main/JAIR_Sign_Revised.pdf` },
-      { label: "code", href: `${GH}/Bangla-Sign-Language-Recognition-Model` },
-    ],
-  },
-  {
-    id: "pet-smart",
-    title: "PetSmart",
-    stack: "PHP · JavaScript · MySQL",
-    role: "developer",
+    id: "pet-mart",
+    title: "Pet-Mart",
+    stack: "Next.js · TypeScript",
+    role: "developer · team of three",
     year: "2026",
-    tone: "lime",
+    tone: "pink",
     categories: ["web"],
-    image: "/images/projects/pet-smart.png",
+    badge: "new",
+    image: "/images/projects/pet-mart.webp",
     summary:
-      "A plain-PHP store for adopting pets and buying supplies, with a full admin panel behind it.",
-    links: [{ label: "code", href: `${GH}/Pet-Smart` }],
+      "A pet adoption and supplies store. It began as a three-person uni project and grew into a full shop: dog profiles, a cart drawer, checkout and an admin dashboard.",
+    links: [{ label: "code", href: `${GH}/Pet-Mart` }],
   },
   {
     id: "jets8",
@@ -118,38 +136,10 @@ export const PROJECTS: Project[] = [
     year: "2026",
     tone: "aqua",
     categories: ["apps"],
-    badge: "★ new",
-    image: "/images/projects/jets8.jpg",
+    screens: ["/images/projects/jets8-log.webp", "/images/projects/jets8-graph.webp"],
     summary:
-      "An offline Android gym tracker: log workouts, chase personal records and chart your progress.",
+      "An offline, Y2K-inspired Android gym tracker. Log workouts, chase personal records and watch progress on hand-drawn charts.",
     links: [{ label: "code", href: `${GH}/JETS8` }],
-  },
-  {
-    id: "fly-with-me",
-    title: "Fly With Me",
-    stack: "HTML · CSS · JavaScript",
-    role: "developer",
-    year: "2024",
-    tone: "navy",
-    categories: ["web"],
-    image: "/images/projects/fly-with-me.webp",
-    summary:
-      "A travel site with tour packages, Bali stays, online booking, customer accounts and an admin dashboard.",
-    links: [{ label: "code", href: `${GH}/Fly-With-Me` }],
-  },
-  {
-    id: "snapdish",
-    title: "SnapDish",
-    stack: "Flutter · FastAPI · YOLOv10",
-    role: "data & recipe matching engineer",
-    year: "2025",
-    tone: "lilac",
-    categories: ["apps", "ai"],
-    badge: "★ HD 90/100",
-    image: "/images/projects/snapdish.jpg",
-    summary:
-      "Snap your ingredients and get recipes ranked for you. I built the matching engine. Master's capstone.",
-    links: [{ label: "code", href: `${GH}/SnapDish` }],
   },
   {
     id: "little-acre",
@@ -159,13 +149,72 @@ export const PROJECTS: Project[] = [
     year: "2026",
     tone: "lime",
     categories: ["games"],
-    image: "/images/projects/little-acre.jpg",
+    image: "/images/projects/little-acre-farm.webp",
     summary:
-      "A cozy farming demo: plant, water and harvest across the seasons, then craft and sell in town.",
+      "A cozy farming game, ported from Unity to Godot. Seasons, weather, crops, a small economy and save files.",
     links: [
       { label: "play demo", href: `${GH}/Little_Acre_GODOT/releases` },
       { label: "code", href: `${GH}/Little_Acre_GODOT` },
     ],
+  },
+  {
+    id: "snapdish",
+    title: "SnapDish",
+    stack: "Flutter · FastAPI · YOLOv10",
+    role: "data & recipe matching engineer",
+    year: "2025",
+    tone: "lilac",
+    categories: ["apps", "ai"],
+    badge: "HD 90/100",
+    screens: ["/images/projects/snapdish-snap.webp", "/images/projects/snapdish-recom.webp"],
+    summary:
+      "Snap your fridge and get recipes ranked for you. YOLOv10-Nano spots 12 ingredients; I built the matching engine and dietary filters. Master's capstone.",
+    links: [{ label: "code", href: `${GH}/SnapDish` }],
+  },
+  {
+    id: "fly-with-me",
+    title: "Fly With Me",
+    stack: "HTML · CSS · JavaScript",
+    role: "developer",
+    year: "2024",
+    tone: "navy",
+    categories: ["web"],
+    image: "/images/projects/fly-with-me-home.webp",
+    summary:
+      "A travel agency site with tour packages, online booking, customer accounts, an admin dashboard, and language and currency switching.",
+    links: [{ label: "code", href: `${GH}/Fly-With-Me` }],
+  },
+  {
+    id: "signvision",
+    title: "SignVision",
+    stack: "Python · TensorFlow · MobileNetV2 · BiLSTM",
+    role: "co-author · bachelor's capstone",
+    year: "2023",
+    tone: "pink",
+    categories: ["ai", "papers"],
+    badge: "publication",
+    image: "/images/projects/signvision.png",
+    imageFit: "contain",
+    summary:
+      "Recognises Bangla Sign Language words in video with a MobileNetV2 + BiLSTM model. The code behind our paper.",
+    links: [
+      { label: "paper", href: `${GH}/Bangla-Sign-Language-Recognition-Model/blob/main/JAIR_Sign_Revised.pdf` },
+      { label: "code", href: `${GH}/Bangla-Sign-Language-Recognition-Model` },
+    ],
+  },
+  {
+    id: "rice",
+    title: "Rice Disease Detection",
+    stack: "Python · CNN · InceptionV3 · EfficientNet",
+    role: "co-author · ICTCS 2022, Springer",
+    year: "2023",
+    tone: "lime",
+    categories: ["ai", "papers"],
+    badge: "publication",
+    image: "/images/projects/rice-disease.jpg",
+    summary:
+      "Spots diseases in 3,355 rice leaf photos with three deep learning models. EfficientNet led at 72.5% accuracy.",
+    links: [{ label: "paper", href: "https://link.springer.com/chapter/10.1007/978-981-19-9638-2_20" }],
   },
   {
     id: "platformer",
@@ -177,7 +226,7 @@ export const PROJECTS: Project[] = [
     categories: ["games"],
     image: "/images/projects/platformer.jpg",
     summary:
-      "Modular scripts for a 2D Unity platformer: wall grabs, enemy AI, collectibles and scoring.",
+      "Modular scripts for a 2D Unity platformer: wall grabs, enemy AI, collectibles, scoring and FMOD sound.",
     links: [{ label: "code", href: `${GH}/Mountainside-Adventure-Platformer` }],
   },
   {
@@ -208,30 +257,29 @@ export const PROJECTS: Project[] = [
     links: [{ label: "paper", href: "https://doi.org/10.14569/IJACSA.2022.01309100" }],
   },
   {
-    id: "rice",
-    title: "Rice Disease Detection",
-    stack: "Python · CNN · InceptionV3 · EfficientNet",
-    role: "co-author · ICTCS 2022, Springer",
-    year: "2023",
-    tone: "lime",
-    categories: ["ai", "papers"],
-    badge: "publication",
-    image: "/images/projects/rice-disease.jpg",
+    id: "library",
+    title: "Library System",
+    stack: "C# · Oracle DB",
+    role: "developer",
+    tone: "silver",
+    categories: ["apps"],
+    image: "/images/projects/library-system.jpg",
     summary:
-      "Spots diseases in 3,355 rice leaf photos with three deep learning models. EfficientNet led at 72.5% accuracy.",
-    links: [{ label: "paper", href: "https://link.springer.com/chapter/10.1007/978-981-19-9638-2_20" }],
+      "A desktop library manager with separate admin and manager modes, built on an Oracle database following a Waterfall process.",
+    links: [{ label: "code", href: `${GH}/library-system-csh` }],
   },
 ];
+
 
 /* ------------------------------------------------------------------ */
 /* "About me" stats on the back of the hero polaroid                   */
 /* ------------------------------------------------------------------ */
 
 export const HANDHELD_STATS = {
-  className: "IT, SOFTWARE & DATA",
-  level: "UOW · DISTINCTION",
-  items: ["PYTHON", "SQL", "KOTLIN", "UI/UX", "AI"],
-  quest: "FIND A FULL TIME ROLE",
+  className: "IT, software & data",
+  level: "Master of IT, UOW · Distinction",
+  items: ["Python", "SQL", "Kotlin", "UI/UX", "AI"],
+  quest: "A full-time role",
 };
 
 /* ------------------------------------------------------------------ */
@@ -449,7 +497,7 @@ export const CERTS: Cert[] = [
     date: "Oct 2026",
     tone: "aqua",
     description:
-      "A six-course program preparing learners for entry-level IT support roles, about 3 months at 10 hours a week. Each of its six courses has its own CD on the shelf.",
+      "A six-course program preparing learners for entry-level IT support roles, about 3 months at 10 hours a week. Each of its six courses is listed on its own below.",
     tracksLabel: "What I learned",
     tracks: [
       { name: "Day-to-day IT support: computer assembly, wireless networking, installing programs and customer service" },
@@ -554,23 +602,6 @@ export const CERTS: Cert[] = [
     verify: `${CR}/records/JM11AXN1RYKI`,
   },
   {
-    id: "google-ai",
-    title: "Accelerate Your Job Search with AI",
-    artist: "Google · via Coursera",
-    date: "Oct 2026",
-    tone: "aqua",
-    description:
-      "Course 6 of the Google IT Support certificate, about 6 hours. Using generative AI tools like Gemini to plan and run a focused job search.",
-    tracksLabel: "What I learned",
-    tracks: [
-      { name: "Identifying my skills and exploring career options with AI tools" },
-      { name: "Keeping job applications organised in Google Sheets" },
-      { name: "Building a stronger resume and a step-by-step job search plan with Gemini" },
-      { name: "Preparing for interviews and practising answers with AI" },
-    ],
-    verify: "https://coursera.org/share/ee3505d7dd335d42e17f806c980b4ad2",
-  },
-  {
     id: "ms-900",
     title: "Microsoft 365 Fundamentals (MS-900)",
     artist: "Packt · via Coursera",
@@ -649,16 +680,44 @@ export const CERTS: Cert[] = [
 export type Receipt = {
   id: string;
   store: string;
+  year: string;
   title: string;
   line: [string, string]; // e.g. ["YEAR", "2024"]
   story: string;
   link?: Link;
 };
 
+// Oldest first.
 export const MILESTONES: Receipt[] = [
+  {
+    id: "papers",
+    store: "Research",
+    year: "2022 – 2023",
+    title: "Published Deep Learning Papers",
+    line: ["PAPERS", "3"],
+    story:
+      "Co-authored research on Bangla Sign Language recognition, YOLO models for South Asian vehicle recognition, and automatic detection of rice diseases.",
+  },
+  {
+    id: "scholarship",
+    store: "Uni of Wollongong",
+    year: "2024",
+    title: "Postgraduate Academic Excellence Scholarship",
+    line: ["AWARDED", "2024"],
+    story: "Awarded by the University of Wollongong for academic excellence during my Master of Information Technology.",
+  },
+  {
+    id: "volunteer-2024",
+    store: "UOW Pulse",
+    year: "2024",
+    title: "Volunteer of the Year",
+    line: ["YEAR", "2024"],
+    story: "Recognised by UOW Pulse for leading and coordinating volunteer activities on campus.",
+  },
   {
     id: "innovation-2025",
     store: "UOW Pulse",
+    year: "2025",
     title: "Innovation & Community Award",
     line: ["YEAR", "2025"],
     story: "Awarded by UOW Pulse in 2025.",
@@ -666,30 +725,10 @@ export const MILESTONES: Receipt[] = [
   {
     id: "distinction",
     store: "Uni of Wollongong",
+    year: "Dec 2025",
     title: "Master of IT with Distinction",
     line: ["WAM", "77.69"],
     story: "Master of Information Technology (Information Systems Development), completed Feb 2024 – Dec 2025.",
   },
-  {
-    id: "volunteer-2024",
-    store: "UOW Pulse",
-    title: "Volunteer of the Year",
-    line: ["YEAR", "2024"],
-    story: "Recognised by UOW Pulse for leading and coordinating volunteer activities on campus.",
-  },
-  {
-    id: "scholarship",
-    store: "Uni of Wollongong",
-    title: "Postgraduate Academic Excellence Scholarship",
-    line: ["QTY 1", "AWARDED"],
-    story: "Awarded by the University of Wollongong for academic excellence during my Master of Information Technology.",
-  },
-  {
-    id: "papers",
-    store: "Research",
-    title: "Published Deep Learning Papers",
-    line: ["QTY", "3"],
-    story:
-      "Co-authored research on Bangla Sign Language recognition, YOLO models for South Asian vehicle recognition, and automatic detection of rice diseases.",
-  },
 ];
+

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/splash-concepts.html"
+        ],
+        "createdAt": "2026-12-06T14:51:58.136Z",
+        "reason": "claude decided: review-board backdrop is the butter tone from the Sunlit palette the user chose for the site"
+      }
+    ]
+  }
+}

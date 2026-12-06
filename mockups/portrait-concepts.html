@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xavier. — fluid portrait concepts</title>
+<style>
+:root { --ink: #15112b; --soft: rgba(21, 17, 43, 0.68); --stage: radial-gradient(120% 90% at 20% 10%, #fff2c2, transparent 60%), radial-gradient(90% 80% at 90% 90%, #f9c9d9, transparent 60%), #ffd9c8; }
+body.sage { --ink: #16241c; --soft: rgba(22, 36, 28, 0.7); --stage: radial-gradient(120% 90% at 20% 10%, #fbfbf7, transparent 60%), radial-gradient(90% 80% at 90% 90%, #e3ede2, transparent 60%), #eef0ea; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #f6f3ee; background-image: linear-gradient(rgba(21,17,43,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(21,17,43,.05) 1px, transparent 1px); background-size: 24px 24px; }
+main { max-width: 1240px; margin: 0 auto; padding: 56px 28px 96px; }
+h1 { margin: 0; font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; line-height: 1.05; }
+.lede { max-width: 72ch; margin: 14px 0 0; color: var(--soft); }
+.bar { display: flex; gap: 8px; align-items: center; margin-top: 22px; font: 600 12px/1 ui-monospace, Consolas, monospace; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
+.bar button { font: 700 13px/1 system-ui, sans-serif; text-transform: none; letter-spacing: 0; padding: 9px 14px; border-radius: 999px; border: 0; background: #fff; color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px rgba(21,17,43,.12); }
+.bar button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; margin-top: 36px; }
+.card { background: rgba(255,255,255,.72); border-radius: 22px; padding: 12px 12px 20px; box-shadow: 0 1px 0 rgba(21,17,43,.06), 0 24px 48px -34px rgba(30,10,60,.5); }
+.stage { position: relative; border-radius: 14px; overflow: hidden; background: var(--stage); touch-action: none; }
+.stage::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(21,17,43,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(21,17,43,.06) 1px, transparent 1px); background-size: 20px 20px; pointer-events: none; }
+.stage svg { position: relative; display: block; width: 100%; height: auto; cursor: grab; }
+.stage svg:active { cursor: grabbing; }
+.hint { position: absolute; left: 16px; bottom: 14px; font: 600 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); pointer-events: none; }
+.no { position: absolute; right: 16px; top: 14px; font: 800 12px/1 system-ui; color: var(--soft); }
+h2 { margin: 16px 8px 0; font-size: 21px; letter-spacing: -0.02em; }
+.card p { margin: 6px 8px 0; color: var(--soft); font-size: 15px; }
+.card .cost { margin-top: 10px; font: 600 11px/1.4 ui-monospace, Consolas, monospace; letter-spacing: .04em; }
+.shadow { filter: drop-shadow(0 18px 18px rgba(40, 30, 60, 0.28)); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fluid portrait concepts</h1>
+  <p class="lede">
+    Six ways the liquid-metal portrait could move, all running live with the real photo. Each one is interactive, so drag, click or
+    hover over it (the grey note under each stage says how). They're quick SVG sketches: on the site the metal would come from the
+    existing liquid-metal shader, so it'd look richer than the flat gradient here. What to judge is the motion and the shape.
+  </p>
+  <div class="bar">Stage
+    <button type="button" data-bg="" aria-pressed="true">Sunlit (now)</button>
+    <button type="button" data-bg="sage" aria-pressed="false">Milk &amp; sage</button>
+  </div>
+
+  <div class="grid">
+    <article class="card"><div class="stage"><svg id="A" viewBox="0 0 400 360"></svg><span class="no">01</span><span class="hint">drag &amp; fling it</span></div>
+      <h2>Mercury drop</h2>
+      <p>Today's droplet, kept and refined. It drifts slowly by itself. When you drag it, the tip swings behind it, the body stretches along the way it's moving, and it leaves a trail of beads.</p>
+      <p class="cost">no change in cost · what's live now</p></article>
+
+    <article class="card"><div class="stage"><svg id="B" viewBox="0 0 400 360"></svg><span class="no">02</span><span class="hint">click it</span></div>
+      <h2>Mercury split</h2>
+      <p>Two small beads circle the portrait, merging into it and breaking away. Click and it bursts into beads that scatter and then pull back together into one drop, the way spilt mercury does.</p>
+      <p class="cost">cheap · svg goo or a metaball pass in the shader</p></article>
+
+    <article class="card"><div class="stage"><svg id="C" viewBox="0 0 400 360"></svg><span class="no">03</span><span class="hint">push it sideways</span></div>
+      <h2>Drip</h2>
+      <p>The portrait hangs from the top edge like a drop on a tap. A bead swells at the bottom, stretches off and falls, then splashes into a small puddle that soaks away. Push it and it swings.</p>
+      <p class="cost">cheap · good for the splash, less for the hero</p></article>
+
+    <article class="card"><div class="stage"><svg id="D" viewBox="0 0 400 360"></svg><span class="no">04</span><span class="hint">drag, fling, or poke the edge</span></div>
+      <h2>Jelly</h2>
+      <p>A soft body with surface tension. Fling it and the rim wobbles and settles. Hovering near the edge dents it inward. The portrait is cut to the wobbling outline.</p>
+      <p class="cost">medium · 28-point spring rim</p></article>
+
+    <article class="card"><div class="stage"><svg id="E" viewBox="0 0 400 360"></svg><span class="no">05</span><span class="hint">move the cursor close</span></div>
+      <h2>Lava lamp</h2>
+      <p>A slow, ever-changing blob. Small drops rise from below and merge into it, and its edge swells toward the cursor as if it's drawn to it. The calmest of the six.</p>
+      <p class="cost">cheap · fits the slow background</p></article>
+
+    <article class="card"><div class="stage"><svg id="F" viewBox="0 0 400 360"></svg><span class="no">06</span><span class="hint">hover, then click</span></div>
+      <h2>Through water</h2>
+      <p>The outline stays a circle, but the photo looks like it's under water. The ripples are faint at rest, get stronger as the cursor comes near, and a click sends rings out from that point.</p>
+      <p class="cost">cheap · svg displacement or a shader pass</p></article>
+  </div>
+</main>
+
+<script>
+const IMG = "../public/images/profile.jpg";
+const NS = "http://www.w3.org/2000/svg";
+const W = 400, H = 360;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+document.querySelectorAll(".bar button").forEach((b) => b.addEventListener("click", () => {
+  document.body.className = b.dataset.bg;
+  document.querySelectorAll(".bar button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+}));
+
+// ---- helpers ----
+const el = (tag, attrs = {}, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+// A closed Catmull-Rom curve through the points.
+function smooth(p) {
+  const n = p.length; let d = `M${p[0].x.toFixed(1)},${p[0].y.toFixed(1)}`;
+  for (let i = 0; i < n; i++) {
+    const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+    d += `C${(b.x + (c.x - a.x) / 6).toFixed(1)},${(b.y + (c.y - a.y) / 6).toFixed(1)} ${(c.x - (e.x - b.x) / 6).toFixed(1)},${(c.y - (e.y - b.y) / 6).toFixed(1)} ${c.x.toFixed(1)},${c.y.toFixed(1)}`;
+  }
+  return d + "Z";
+}
+// Shared defs: a polished-metal gradient (rotated each frame for the sheen), an iridescent edge, a glint, and a goo filter.
+function defs(svg, id) {
+  const d = el("defs", {}, svg);
+  const m = el("linearGradient", { id: `${id}-metal`, x1: 0, y1: 0, x2: 1, y2: 1 }, d);
+  [[0, "#fbfcfd"], [0.2, "#aab0ba"], [0.38, "#f2f3f6"], [0.52, "#636a75"], [0.66, "#d2d5db"], [0.82, "#868c97"], [1, "#f1f2f5"]]
+    .forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, m));
+  const iri = el("linearGradient", { id: `${id}-iri`, x1: 0, y1: 0, x2: 1, y2: 0.4 }, d);
+  ["#ffb3c7", "#b6e3ff", "#d9c2ff", "#fff1b0", "#b8f5d8", "#ffb3c7"].forEach((c, i) => el("stop", { offset: i / 5, "stop-color": c }, iri));
+  const g = el("radialGradient", { id: `${id}-glint` }, d);
+  el("stop", { offset: 0, "stop-color": "#fff", "stop-opacity": 0.95 }, g); el("stop", { offset: 1, "stop-color": "#fff", "stop-opacity": 0 }, g);
+  const f = el("filter", { id: `${id}-goo`, filterUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, d);
+  el("feGaussianBlur", { stdDeviation: 9 }, f);
+  el("feColorMatrix", { values: "1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" }, f);
+  return { d, metal: m, iri };
+}
+const sheen = (grad, t, speed = 14) => grad.setAttribute("gradientTransform", `rotate(${(t * speed) % 360} .5 .5)`);
+function photo(parent, clipId, cx, cy, r) {
+  const i = el("image", { href: IMG, preserveAspectRatio: "xMidYMid slice", "clip-path": `url(#${clipId})` }, parent);
+  const at = (x, y, rr) => { i.setAttribute("x", x - rr); i.setAttribute("y", y - rr); i.setAttribute("width", rr * 2); i.setAttribute("height", rr * 2); };
+  at(cx, cy, r); return at;
+}
+function pointer(svg, h) {
+  const pt = (e) => { const r = svg.getBoundingClientRect(); return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H }; };
+  svg.addEventListener("pointerdown", (e) => { svg.setPointerCapture(e.pointerId); h.down && h.down(pt(e), e); });
+  svg.addEventListener("pointermove", (e) => h.move && h.move(pt(e), e));
+  svg.addEventListener("pointerup", (e) => h.up && h.up(pt(e), e));
+  svg.addEventListener("pointercancel", (e) => h.up && h.up(pt(e), e));
+  svg.addEventListener("pointerleave", (e) => h.leave && h.leave(pt(e), e));
+}
+// One loop for all six; each only runs while its card is on screen.
+const scenes = [];
+const visible = new Set();
+const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target))));
+function scene(svg, fn) { scenes.push([svg, fn]); io.observe(svg); }
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.033, (now - last) / 1000); last = now;
+  const t = now / 1000;
+  for (const [svg, fn] of scenes) if (visible.has(svg)) fn(t, reduced ? dt * 0.3 : dt);
+  requestAnimationFrame(loop);
+}
+// A body that drifts about an anchor, can be dragged and flung, and stays where it's dropped.
+function body(svg, x, y, R) {
+  const s = { p: { x, y }, v: { x: 0, y: 0 }, a: { x: 0, y: 0 }, anchor: { x, y }, drag: null, hover: null };
+  pointer(svg, {
+    down: (q) => { if (Math.hypot(q.x - s.p.x, q.y - s.p.y) < R * 1.3) s.drag = { dx: s.p.x - q.x, dy: s.p.y - q.y, q, t: performance.now() }; },
+    move: (q) => { s.hover = q; if (s.drag) s.drag.q = q; },
+    up: () => { if (s.drag) { s.anchor = { x: s.p.x, y: s.p.y }; s.drag = null; } },
+    leave: () => (s.hover = null),
+  });
+  s.step = (t, dt, wander = 1) => {
+    const vx0 = s.v.x, vy0 = s.v.y;
+    if (s.drag) {
+      const nx = clamp(s.drag.q.x + s.drag.dx, R, W - R), ny = clamp(s.drag.q.y + s.drag.dy, R, H - R);
+      s.v.x += ((nx - s.p.x) / dt - s.v.x) * 0.35; s.v.y += ((ny - s.p.y) / dt - s.v.y) * 0.35;
+      s.p.x = nx; s.p.y = ny;
+    } else {
+      const tx = s.anchor.x + Math.sin(t * 0.41) * 26 * wander, ty = s.anchor.y + Math.sin(t * 0.57 + 1) * 16 * wander;
+      s.v.x += ((tx - s.p.x) * 5 - s.v.x * 2.2) * dt; s.v.y += ((ty - s.p.y) * 5 - s.v.y * 2.2) * dt;
+      s.p.x += s.v.x * dt; s.p.y += s.v.y * dt;
+      // Bounce softly off the stage walls, and move the anchor in if flung past them.
+      if (s.p.x < R || s.p.x > W - R) { s.v.x *= -0.5; s.p.x = clamp(s.p.x, R, W - R); }
+      if (s.p.y < R || s.p.y > H - R) { s.v.y *= -0.5; s.p.y = clamp(s.p.y, R, H - R); }
+      s.anchor.x = clamp(s.anchor.x, R + 26, W - R - 26); s.anchor.y = clamp(s.anchor.y, R + 16, H - R - 16);
+    }
+    const ax = (s.v.x - vx0) / dt, ay = (s.v.y - vy0) / dt;
+    s.a.x += (ax - s.a.x) * 0.25; s.a.y += (ay - s.a.y) * 0.25;
+  };
+  return s;
+}
+
+// ---- 01 Mercury drop ----
+(() => {
+  const svg = document.getElementById("A"), id = "A", R = 74;
+  const { d, metal, iri } = defs(svg, id);
+  const clip = el("clipPath", { id: `${id}-c` }, d); const cc = el("circle", { r: R * 0.76 }, clip);
+  const beads = el("g", { fill: `url(#${id}-metal)` }, svg);
+  const g = el("g", { class: "shadow" }, svg);
+  const shape = el("path", { fill: `url(#${id}-metal)` }, g);
+  const rim = el("path", { fill: "none", stroke: `url(#${id}-iri)`, "stroke-width": 2.5, opacity: 0.8 }, g);
+  const at = photo(g, `${id}-c`, 200, 180, R);
+  const glint = el("ellipse", { rx: 16, ry: 8, fill: `url(#${id}-glint)` }, g);
+  const s = body(svg, 200, 190, R);
+  const trail = []; let lastDrop = { x: 200, y: 190 };
+  scene(svg, (t, dt) => {
+    s.step(t, dt);
+    const sp = Math.hypot(s.v.x, s.v.y), u = sp > 1 ? { x: s.v.x / sp, y: s.v.y / sp } : { x: 0, y: 1 };
+    const st = 1 + Math.min(0.32, sp * 0.0011);
+    const tip = -Math.PI / 2 + clamp(-s.v.x * 0.0028, -1.1, 1.1);
+    const pts = [];
+    for (let i = 0; i < 48; i++) {
+      const th = (i / 48) * Math.PI * 2;
+      const r = R * (1 + 0.03 * Math.sin(3 * th + t * 1.3) + 0.02 * Math.sin(5 * th - t * 1.7)) + R * 0.66 * Math.pow(Math.max(0, Math.cos(th - tip)), 9);
+      let x = Math.cos(th) * r, y = Math.sin(th) * r;
+      const al = x * u.x + y * u.y, pe = -x * u.y + y * u.x, A = al * st, P = pe / Math.sqrt(st);
+      pts.push({ x: s.p.x + A * u.x - P * u.y, y: s.p.y + A * u.y + P * u.x });
+    }
+    const path = smooth(pts); shape.setAttribute("d", path); rim.setAttribute("d", path);
+    cc.setAttribute("cx", s.p.x); cc.setAttribute("cy", s.p.y); at(s.p.x, s.p.y, R * 0.8);
+    glint.setAttribute("cx", s.p.x - R * 0.42); glint.setAttribute("cy", s.p.y - R * 0.5); glint.setAttribute("transform", `rotate(-35 ${s.p.x - R * 0.42} ${s.p.y - R * 0.5})`);
+    sheen(metal, t); sheen(iri, t, -20);
+    // Beads left behind when it moves.
+    if (Math.hypot(s.p.x - lastDrop.x, s.p.y - lastDrop.y) > 16 && sp > 140) {
+      lastDrop = { ...s.p };
+      trail.push({ x: s.p.x - u.x * R * 0.9 + (Math.random() - 0.5) * 18, y: s.p.y - u.y * R * 0.9 + (Math.random() - 0.5) * 18, life: 0.7, r: 3 + Math.random() * 5, e: el("circle", {}, beads) });
+    }
+    for (let i = trail.length - 1; i >= 0; i--) {
+      const b = trail[i]; b.life -= dt;
+      if (b.life <= 0) { b.e.remove(); trail.splice(i, 1); continue; }
+      b.e.setAttribute("cx", b.x); b.e.setAttribute("cy", b.y); b.e.setAttribute("r", (b.r * Math.min(1, b.life / 0.5)).toFixed(2));
+    }
+  });
+})();
+
+// ---- 02 Mercury split ----
+(() => {
+  const svg = document.getElementById("B"), id = "B", C = { x: 200, y: 178 }, R0 = 80;
+  const { d, metal } = defs(svg, id);
+  const mask = el("mask", { id: `${id}-m`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, d);
+  const mg = el("g", { filter: `url(#${id}-goo)`, fill: "#fff" }, mask);
+  const main = el("circle", { cx: C.x, cy: C.y, r: R0 }, mg);
+  const beads = Array.from({ length: 8 }, (_, i) => ({ x: C.x, y: C.y, vx: 0, vy: 0, r: 0, e: el("circle", {}, mg), i }));
+  const g = el("g", { class: "shadow" }, svg);
+  el("rect", { width: W, height: H, fill: `url(#${id}-metal)`, mask: `url(#${id}-m)` }, g);
+  const clip = el("clipPath", { id: `${id}-c` }, d); const cc = el("circle", { cx: C.x, cy: C.y }, clip);
+  const at = photo(g, `${id}-c`, C.x, C.y, R0);
+  const glint = el("ellipse", { rx: 15, ry: 7, fill: `url(#${id}-glint)` }, g);
+  let split = -1, mr = R0, mv = 0;
+  pointer(svg, { down: () => {
+    if (split >= 0) return;
+    split = 0;
+    beads.forEach((b, i) => { const a = (i / beads.length) * Math.PI * 2 + Math.random() * 0.5, v = 260 + Math.random() * 220; b.x = C.x; b.y = C.y; b.vx = Math.cos(a) * v; b.vy = Math.sin(a) * v; b.r = 16 + Math.random() * 14; });
+  } });
+  scene(svg, (t, dt) => {
+    sheen(metal, t);
+    let target = R0;
+    if (split >= 0) {
+      split += dt;
+      target = split < 1.4 ? 46 : R0;
+      const k = split < 0.55 ? 0 : 16, c = split < 0.55 ? 1.6 : 5.2;
+      beads.forEach((b) => {
+        b.vx += ((C.x - b.x) * k - b.vx * c) * dt; b.vy += ((C.y - b.y) * k - b.vy * c) * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (split > 1.4) b.r = Math.max(0, b.r - dt * 30);
+      });
+      if (split > 2.6) split = -1;
+    } else {
+      // Idle: two beads circle and slip in and out of the drop.
+      beads.forEach((b) => {
+        if (b.i > 1) { b.r = 0; return; }
+        const a = t * 0.7 + b.i * Math.PI, dist = R0 + 6 + 30 * (0.5 + 0.5 * Math.sin(t * 1.1 + b.i * 2));
+        b.x = C.x + Math.cos(a) * dist; b.y = C.y + Math.sin(a) * dist * 0.8; b.r += (17 - b.r) * Math.min(1, dt * 3);
+      });
+    }
+    mv += ((target - mr) * 120 - mv * 9) * dt; mr += mv * dt;
+    main.setAttribute("r", mr.toFixed(2));
+    beads.forEach((b) => { b.e.setAttribute("cx", b.x.toFixed(1)); b.e.setAttribute("cy", b.y.toFixed(1)); b.e.setAttribute("r", Math.max(0, b.r).toFixed(1)); });
+    const pr = Math.max(8, mr * 0.8); cc.setAttribute("r", pr); at(C.x, C.y, pr);
+    glint.setAttribute("cx", C.x - mr * 0.45); glint.setAttribute("cy", C.y - mr * 0.55); glint.setAttribute("transform", `rotate(-35 ${C.x - mr * 0.45} ${C.y - mr * 0.55})`);
+  });
+})();
+
+// ---- 03 Drip ----
+(() => {
+  const svg = document.getElementById("C"), id = "C", R = 70;
+  const { d, metal } = defs(svg, id);
+  const mask = el("mask", { id: `${id}-m`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, d);
+  const mg = el("g", { filter: `url(#${id}-goo)`, fill: "#fff" }, mask);
+  el("rect", { x: 0, y: -20, width: W, height: 26 }, mg); // the edge it hangs from
+  const neck = el("path", {}, mg);
+  const main = el("circle", { r: R }, mg);
+  const bead = el("circle", { r: 0 }, mg);
+  const puddle = el("ellipse", { rx: 0, ry: 0, cy: 344 }, mg);
+  const spl = Array.from({ length: 4 }, () => ({ x: 0, y: 0, vx: 0, vy: 0, r: 0, e: el("circle", {}, mg) }));
+  const g = el("g", { class: "shadow" }, svg);
+  el("rect", { width: W, height: H, fill: `url(#${id}-metal)`, mask: `url(#${id}-m)` }, g);
+  const clip = el("clipPath", { id: `${id}-c` }, d); const cc = el("circle", { r: R * 0.78 }, clip);
+  const at = photo(g, `${id}-c`, 200, 150, R);
+  let ang = 0, av = 0, phase = 0, by = 0, bv = 0, br = 0, falling = false, pud = 0, bx = 200;
+  const PIV = { x: 200, y: 0 }, L = 150;
+  pointer(svg, { move: (q, e) => { if (e.buttons || e.pointerType === "mouse") { const cx = PIV.x + Math.sin(ang) * L, cy = PIV.y + Math.cos(ang) * L; if (Math.hypot(q.x - cx, q.y - cy) < R) av += clamp(e.movementX, -30, 30) * 0.012; } } });
+  scene(svg, (t, dt) => {
+    sheen(metal, t, 8);
+    av += (-Math.sin(ang) * 9 - av * 0.9) * dt; ang += av * dt;
+    const cx = PIV.x + Math.sin(ang) * L, cy = PIV.y + Math.cos(ang) * L + Math.sin(t * 1.3) * 3;
+    main.setAttribute("cx", cx); main.setAttribute("cy", cy);
+    // The neck: a tapering band from the edge to the drop.
+    neck.setAttribute("d", `M${PIV.x - 22},0 Q${(PIV.x + cx) / 2 - 10},${cy / 2} ${cx - 26},${cy - R * 0.4} L${cx + 26},${cy - R * 0.4} Q${(PIV.x + cx) / 2 + 10},${cy / 2} ${PIV.x + 22},0Z`);
+    cc.setAttribute("cx", cx); cc.setAttribute("cy", cy); at(cx, cy, R * 0.8);
+    phase += dt;
+    if (!falling) {
+      const g2 = Math.min(1, phase / 2.2);
+      br = 6 + 16 * g2; bx = cx; by = cy + R - 4 + 34 * g2 * g2;
+      if (phase > 2.2) { falling = true; bv = 40; }
+    } else {
+      bv += 1500 * dt; by += bv * dt; bx += (cx - bx) * 0.02;
+      if (by > 336 && br > 0) {
+        pud = 1; spl.forEach((s, i) => { s.x = bx; s.y = 338; s.vx = (i - 1.5) * 120 + (Math.random() - 0.5) * 60; s.vy = -160 - Math.random() * 140; s.r = 4 + Math.random() * 3; });
+        br = 0;
+      }
+      if (phase > 4.4) { phase = 0; falling = false; }
+    }
+    bead.setAttribute("cx", bx); bead.setAttribute("cy", by); bead.setAttribute("r", br);
+    pud = Math.max(0, pud - dt * 0.55);
+    puddle.setAttribute("cx", bx); puddle.setAttribute("rx", 46 * Math.sqrt(pud)); puddle.setAttribute("ry", 9 * pud);
+    spl.forEach((s) => { s.vy += 1400 * dt; s.x += s.vx * dt; s.y = Math.min(346, s.y + s.vy * dt); s.r = Math.max(0, s.r - dt * 5); s.e.setAttribute("cx", s.x); s.e.setAttribute("cy", s.y); s.e.setAttribute("r", s.r); });
+  });
+})();
+
+// ---- 04 Jelly ----
+(() => {
+  const svg = document.getElementById("D"), id = "D", R = 78, N = 28;
+  const { d, metal, iri } = defs(svg, id);
+  const clip = el("clipPath", { id: `${id}-c` }, d); const cp = el("path", {}, clip);
+  const g = el("g", { class: "shadow" }, svg);
+  const shape = el("path", { fill: `url(#${id}-metal)` }, g);
+  const at = photo(g, `${id}-c`, 200, 180, R);
+  const rim = el("path", { fill: "none", stroke: `url(#${id}-metal)`, "stroke-width": 9 }, g);
+  const rim2 = el("path", { fill: "none", stroke: `url(#${id}-iri)`, "stroke-width": 2, opacity: 0.8 }, g);
+  const glint = el("ellipse", { rx: 16, ry: 7, fill: `url(#${id}-glint)` }, g);
+  const s = body(svg, 200, 180, R);
+  const dd = new Float32Array(N), w = new Float32Array(N);
+  scene(svg, (t, dt) => {
+    s.step(t, dt, 0.7);
+    const pts = [], inner = [];
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2, ux = Math.cos(th), uy = Math.sin(th);
+      let f = -260 * dd[i] - 9 * w[i] + 120 * (dd[(i + 1) % N] + dd[(i - 1 + N) % N] - 2 * dd[i]);
+      f += (s.a.x * ux + s.a.y * uy) * 0.32; // the side it accelerates toward squashes, the far side bulges
+      f += Math.sin(t * 2 + th * 3) * 18; // breathing
+      if (s.hover && !s.drag) {
+        const px = s.p.x + ux * (R + dd[i]), py = s.p.y + uy * (R + dd[i]), q = Math.hypot(s.hover.x - px, s.hover.y - py);
+        if (q < 46) f -= (46 - q) * 70;
+      }
+      w[i] += f * dt; dd[i] = clamp(dd[i] + w[i] * dt, -R * 0.32, R * 0.32);
+    }
+    for (let i = 0; i < N; i++) {
+      const th = (i / N) * Math.PI * 2, r = R + dd[i];
+      pts.push({ x: s.p.x + Math.cos(th) * r, y: s.p.y + Math.sin(th) * r });
+      inner.push({ x: s.p.x + Math.cos(th) * (r - 9), y: s.p.y + Math.sin(th) * (r - 9) });
+    }
+    const p = smooth(pts);
+    shape.setAttribute("d", p); rim.setAttribute("d", p); rim2.setAttribute("d", p); cp.setAttribute("d", smooth(inner));
+    at(s.p.x, s.p.y, R * 1.05);
+    glint.setAttribute("cx", s.p.x - R * 0.45); glint.setAttribute("cy", s.p.y - R * 0.55); glint.setAttribute("transform", `rotate(-35 ${s.p.x - R * 0.45} ${s.p.y - R * 0.55})`);
+    sheen(metal, t); sheen(iri, t, -20);
+  });
+})();
+
+// ---- 05 Lava lamp ----
+(() => {
+  const svg = document.getElementById("E"), id = "E", R = 80;
+  const { d, metal, iri } = defs(svg, id);
+  const mask = el("mask", { id: `${id}-m`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: W, height: H }, d);
+  const mg = el("g", { filter: `url(#${id}-goo)`, fill: "#fff" }, mask);
+  const outer = el("path", {}, mg);
+  const blobs = Array.from({ length: 3 }, (_, i) => ({ y: 380 + i * 140, x: 0, r: 14 + i * 5, sp: 26 + i * 9, e: el("circle", {}, mg), ph: i * 2.1 }));
+  const g = el("g", { class: "shadow" }, svg);
+  el("rect", { width: W, height: H, fill: `url(#${id}-metal)`, mask: `url(#${id}-m)` }, g);
+  const clip = el("clipPath", { id: `${id}-c` }, d); const cp = el("path", {}, clip);
+  const at = photo(g, `${id}-c`, 200, 180, R);
+  const edge = el("path", { fill: "none", stroke: `url(#${id}-iri)`, "stroke-width": 2, opacity: 0.6 }, g);
+  let hov = null, pr = 0;
+  pointer(svg, { move: (q) => (hov = q), leave: () => (hov = null) });
+  scene(svg, (t, dt) => {
+    sheen(metal, t, 6); sheen(iri, t, -10);
+    const C = { x: 200 + Math.sin(t * 0.23) * 14, y: 170 + Math.sin(t * 0.31) * 10 };
+    let phi = 0, want = 0;
+    if (hov) { phi = Math.atan2(hov.y - C.y, hov.x - C.x); want = clamp(1 - (Math.hypot(hov.x - C.x, hov.y - C.y) - R) / 150, 0, 1); }
+    pr += (want - pr) * Math.min(1, dt * 3);
+    const o = [], n = [];
+    for (let i = 0; i < 56; i++) {
+      const th = (i / 56) * Math.PI * 2;
+      let r = R * (1 + 0.08 * Math.sin(2 * th + t * 0.7) + 0.06 * Math.sin(3 * th - t * 0.5) + 0.035 * Math.sin(5 * th + t * 1.1));
+      r += R * 0.26 * pr * Math.exp(-(wrap(th - phi) ** 2) / 0.3);
+      o.push({ x: C.x + Math.cos(th) * r, y: C.y + Math.sin(th) * r });
+      n.push({ x: C.x + Math.cos(th) * (r * 0.84 - 4), y: C.y + Math.sin(th) * (r * 0.84 - 4) });
+    }
+    const op = smooth(o); outer.setAttribute("d", op); edge.setAttribute("d", op); cp.setAttribute("d", smooth(n));
+    at(C.x, C.y, R * 1.02);
+    // Drops rise from the bottom and are swallowed by the blob.
+    blobs.forEach((b) => {
+      b.y -= b.sp * dt; b.x = C.x + Math.sin(t * 0.8 + b.ph) * 50;
+      if (b.y < C.y) b.y = 380 + Math.random() * 80;
+      b.e.setAttribute("cx", b.x); b.e.setAttribute("cy", b.y); b.e.setAttribute("r", b.r);
+    });
+  });
+})();
+
+// ---- 06 Through water ----
+(() => {
+  const svg = document.getElementById("F"), id = "F", C = { x: 200, y: 180 }, R = 92;
+  const { d, metal } = defs(svg, id);
+  const f = el("filter", { id: `${id}-w`, x: "-20%", y: "-20%", width: "140%", height: "140%" }, d);
+  const turb = el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.012 0.018", numOctaves: 2, seed: 4, result: "n" }, f);
+  const disp = el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 6, xChannelSelector: "R", yChannelSelector: "G" }, f);
+  const f2 = el("filter", { id: `${id}-w2`, x: "-20%", y: "-20%", width: "140%", height: "140%" }, d);
+  const turb2 = el("feTurbulence", { type: "fractalNoise", baseFrequency: "0.02", numOctaves: 1, seed: 9, result: "n" }, f2);
+  const disp2 = el("feDisplacementMap", { in: "SourceGraphic", in2: "n", scale: 3, xChannelSelector: "R", yChannelSelector: "G" }, f2);
+  const clip = el("clipPath", { id: `${id}-c` }, d); el("circle", { cx: C.x, cy: C.y, r: R - 7 }, clip);
+  const g = el("g", { class: "shadow" }, svg);
+  const rimG = el("g", { filter: `url(#${id}-w2)` }, g);
+  el("circle", { cx: C.x, cy: C.y, r: R, fill: `url(#${id}-metal)` }, rimG);
+  const inside = el("g", { "clip-path": `url(#${id}-c)` }, g);
+  const wob = el("g", { filter: `url(#${id}-w)` }, inside);
+  el("image", { href: IMG, x: C.x - R * 1.15, y: C.y - R * 1.15, width: R * 2.3, height: R * 2.3, preserveAspectRatio: "xMidYMid slice" }, wob);
+  const caus = el("ellipse", { cx: C.x - 30, cy: C.y - 40, rx: 60, ry: 26, fill: "#fff", opacity: 0.18, transform: `rotate(-30 ${C.x - 30} ${C.y - 40})` }, wob);
+  const ringsG = el("g", { fill: "none", stroke: "#fff" }, inside);
+  const rings = [];
+  let near = 0, want = 0, burst = 0;
+  pointer(svg, {
+    move: (q) => (want = clamp(1 - (Math.hypot(q.x - C.x, q.y - C.y) - R * 0.4) / 140, 0, 1)),
+    leave: () => (want = 0),
+    down: (q) => { if (Math.hypot(q.x - C.x, q.y - C.y) < R) { burst = 1; for (let k = 0; k < 3; k++) rings.push({ x: q.x, y: q.y, age: -k * 0.18, e: el("circle", {}, ringsG) }); } },
+  });
+  scene(svg, (t, dt) => {
+    sheen(metal, t, 10);
+    near += (want - near) * Math.min(1, dt * 4); burst = Math.max(0, burst - dt * 0.9);
+    turb.setAttribute("baseFrequency", `${(0.012 + 0.003 * Math.sin(t * 0.9)).toFixed(4)} ${(0.018 + 0.004 * Math.cos(t * 0.7)).toFixed(4)}`);
+    turb2.setAttribute("baseFrequency", (0.02 + 0.004 * Math.sin(t * 0.6)).toFixed(4));
+    disp.setAttribute("scale", (6 + near * 22 + burst * 46).toFixed(1));
+    disp2.setAttribute("scale", (3 + near * 6 + burst * 12).toFixed(1));
+    caus.setAttribute("opacity", (0.12 + 0.1 * Math.sin(t * 1.7)).toFixed(3));
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const r = rings[i]; r.age += dt;
+      if (r.age > 1.3) { r.e.remove(); rings.splice(i, 1); continue; }
+      const a = Math.max(0, r.age);
+      r.e.setAttribute("cx", r.x); r.e.setAttribute("cy", r.y); r.e.setAttribute("r", (a * 150).toFixed(1));
+      r.e.setAttribute("stroke-width", (3 * (1 - a / 1.3)).toFixed(2)); r.e.setAttribute("opacity", r.age < 0 ? 0 : (0.7 * (1 - a / 1.3)).toFixed(2));
+    }
+  });
+})();
+
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

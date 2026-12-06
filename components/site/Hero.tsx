@@ -74,27 +74,19 @@ export default function Hero() {
               {/* back: the dark back of the print */}
               <div className="polaroid-face polaroid-back" inert={!flipped}>
                 <span className="pb-stamp">{PROFILE.name.toUpperCase()} · 2026</span>
-                <p className="pb-title">about me</p>
+                <p className="pb-title">a little about me</p>
                 <dl className="pb-stats">
-                  <div><dt>CLASS</dt><dd>{HANDHELD_STATS.className}</dd></div>
-                  <div><dt>LEVEL</dt><dd>{HANDHELD_STATS.level}</dd></div>
-                  <div><dt>ITEMS</dt><dd>{HANDHELD_STATS.items.join(" · ")}</dd></div>
-                  <div><dt>QUEST</dt><dd>{HANDHELD_STATS.quest}</dd></div>
+                  <div><dt>FIELD</dt><dd>{HANDHELD_STATS.className}</dd></div>
+                  <div><dt>DEGREE</dt><dd>{HANDHELD_STATS.level}</dd></div>
+                  <div><dt>SKILLS</dt><dd>{HANDHELD_STATS.items.join(" · ")}</dd></div>
+                  <div><dt>LOOKING FOR</dt><dd>{HANDHELD_STATS.quest}</dd></div>
                 </dl>
-                <div className="pb-actions">
-                  <button type="button" className="pearl-pill tone-aqua" onClick={() => go("projects")}>
-                    view work <span aria-hidden="true">→</span>
-                  </button>
-                  <button type="button" className="pearl-pill tone-pink" onClick={() => go("contact")}>
-                    say hi <span aria-hidden="true">✦</span>
-                  </button>
-                </div>
                 <button ref={backRef} type="button" className="pb-flip" onClick={() => setFlipped(false)}>
                   ↻ flip back
                 </button>
               </div>
             </div>
-            <figcaption>this is me ✦ tap to flip</figcaption>
+            <figcaption>tap to flip</figcaption>
           </figure>
 
           <div className="hero-copy">
@@ -103,7 +95,7 @@ export default function Hero() {
               {PROFILE.status}
             </span>
             <h1>
-              hi, i&apos;m {PROFILE.short}.<span className="sr-only"> ({PROFILE.name})</span>
+              {PROFILE.name}.<span className="sr-only"> ({PROFILE.name})</span>
             </h1>
             <p>{PROFILE.intro}</p>
             <div className="cta-row">
@@ -111,7 +103,7 @@ export default function Hero() {
                 view my work <span aria-hidden="true">→</span>
               </a>
               <a href="#contact" className="pearl-pill tone-pink">
-                say hi <span aria-hidden="true">✦</span>
+                contact me <span aria-hidden="true">✦</span>
               </a>
               {PROFILE.resume && (
                 <a href={PROFILE.resume} className="pearl-pill tone-lime" download>
