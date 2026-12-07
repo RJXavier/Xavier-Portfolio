@@ -153,18 +153,6 @@ export function dragScrollTo(id: string) {
   }, -20);
 }
 
-/** True once the visitor is past the splash screen. */
-export function useEntered() {
-  const [entered, setEntered] = useState(false);
-  useEffect(() => {
-    if (liquid.entered) return setEntered(true);
-    const on = () => setEntered(true);
-    window.addEventListener("liquid:enter", on);
-    return () => window.removeEventListener("liquid:enter", on);
-  }, []);
-  return entered;
-}
-
 /** True once the element has scrolled into view (stays true). */
 export function useInViewOnce<T extends Element>(margin = "0px 0px -15% 0px") {
   const ref = useRef<T>(null);

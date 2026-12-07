@@ -41,7 +41,7 @@ export default function Stack() {
   return (
     <section id="stack" className="section stack" data-palette="stack">
       <SectionHead title="tools i reach for">
-        <p>Grouped by the kind of work: building software, making sense of data, and supporting the people and systems in between.</p>
+        <p> when building software, making sense of data, and supporting the people and systems in between.</p>
       </SectionHead>
 
       <div className="marquee" aria-hidden="true" ref={band}>

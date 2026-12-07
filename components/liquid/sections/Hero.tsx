@@ -3,8 +3,9 @@
 /*
  * Hero, as a gig poster on grid paper: the full name in liquid metal, blown up past both edges of
  * the screen, the fogged-glass portrait over it, the three roles stuck on in its gaps as glass
- * stickers you can drag around, a pair of glass bubbles under it that pop and carry you to the work
- * and to contact, and a glass ribbon of skills scrolling along the bottom.
+ * stickers you can drag around, four pencilled notes with arrows in the corners, a pair of glass
+ * bubbles under it that pop and carry you to the work and to contact, and a glass ribbon along the
+ * bottom with a welcome.
  *
  * The name and the portrait are drawn by LiquidShell's "actors", which fly in from the splash
  * screen; here there are only their slots (#hero-name-slot, #hero-face-slot).
@@ -17,7 +18,7 @@
 import { useEffect, useId, useRef, type CSSProperties } from "react";
 import GlassBubble from "../GlassBubble";
 import { useDrag } from "../ui";
-import { HANDHELD_STATS, PROFILE, SKILLS } from "@/lib/portfolio";
+import { PROFILE } from "@/lib/portfolio";
 import { liquid } from "@/lib/liquid/store";
 import { clamp, damp, onTick } from "@/lib/liquid/ticker";
 
@@ -33,16 +34,17 @@ const STICKERS = [
   { x: 10, y: 51.5, r: -10, speed: -6 },
 ];
 
-// The two glass bubbles, under the name and just above the ribbon, off to either side of the
-// scroll hint and not quite level (x is the left edge from the middle of the screen; dy nudges it
-// down). Pop one and the page is carried down to its section.
+// The two glass bubbles, loose around "rozario": a big one tucked up under "oz", a smaller one
+// higher, nudging the underside of "rio". x is the bubble's middle across the name (%); k its size
+// against the other badges; dy lifts it from the line just above the ribbon. Pop one and the page is
+// carried down to its section.
 const LINKS = [
-  { id: "projects", lines: ["see my", "work"], ink: "#6e4f36", x: "-29vw", dy: "-8px" },
-  { id: "contact", lines: ["contact", "me"], ink: "#1f5a3d", x: "18vw", dy: "-20px" },
-];
+  { id: "projects", lines: ["see my", "work"], ink: "#6e4f36", x: "25%", k: 1.3, dy: "-10px" },
+  { id: "contact", lines: ["contact", "me"], ink: "#1f5a3d", x: "76%", k: 0.95, dy: "-30px" },
+]
 
-// The ribbon: the degree, then a handful of tools from each part of the toolkit.
-const RIBBON = [HANDHELD_STATS.level, ...SKILLS.map((s) => s.items.slice(0, 4).join(" · "))];
+// The ribbon: the same welcome as the splash's bottom tape.
+const RIBBON = Array.from({ length: 5 }, (_, i) => ({ key: i, text: "welcome to my portfolio" }));
 
 export default function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -79,6 +81,19 @@ export default function Hero() {
         </p>
 
         <div className="poster-top" ref={top}>
+          {/* At a glance: notes pencilled round the name, each with an arrow pointing at it. */}
+          <ul className="glance" aria-label="At a glance">
+            {PROFILE.glance.map((text, i) => (
+              <li key={text} className={`glance-note glance-${i}`} style={{ "--i": 7 + i } as CSSProperties}>
+                {text}
+                <svg viewBox="0 0 64 44" aria-hidden="true">
+                  <path d="M6 5 C 22 4, 40 12, 54 34" pathLength={1} />
+                  <path d="M44 33 L 55 36 L 56 25" pathLength={1} />
+                </svg>
+              </li>
+            ))}
+          </ul>
+
           <ul className="stickers" aria-label="Roles">
             {ROLES.map((role, i) => {
               const s = STICKERS[i % STICKERS.length];
@@ -101,7 +116,7 @@ export default function Hero() {
 
           <div className="poster-links">
             {LINKS.map((l, i) => (
-              <div key={l.id} className="badge-pos pop" style={{ "--x": l.x, "--dy": l.dy, "--r": "0deg", "--i": 3 + i } as CSSProperties}>
+              <div key={l.id} className="bubble-pos pop" style={{ "--x": l.x, "--k": l.k, "--dy": l.dy, "--i": 3 + i } as CSSProperties}>
                 <GlassBubble id={l.id} lines={l.lines} ink={l.ink} seed={i * 2.3 + 1} />
               </div>
             ))}
@@ -115,19 +130,17 @@ export default function Hero() {
       </div>
 
       {/* A quiet nudge to scroll; it fades out as soon as the page moves. */}
-      <div className="hero-scroll pop" style={{ "--i": 6 } as CSSProperties} aria-hidden="true">
-        <span className="scroll-mouse is-down">
-          <i />
-        </span>
-      </div>
+      <p className="scroll-cue hero-scroll pop" style={{ "--i": 6 } as CSSProperties} aria-hidden="true">
+        scroll <b>↓</b>
+      </p>
 
       <div className="ribbon pop" style={{ "--i": 5 } as CSSProperties}>
         <div className="ribbon-track">
           {[0, 1].map((copy) => (
             <p key={copy} aria-hidden={copy > 0 || undefined}>
               {RIBBON.map((item) => (
-                <span key={item}>
-                  {item}
+                <span key={item.key}>
+                  {item.text}
                   <i aria-hidden="true">✦</i>
                 </span>
               ))}

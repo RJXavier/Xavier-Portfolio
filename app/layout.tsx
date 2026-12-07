@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: splashCheck }} />
         {/* Without JavaScript: no splash, everything visible, plain frosted panels instead of WebGL glass. */}
         <noscript>
-          <style>{`.splash,.actor{display:none}html{overflow:auto}body{overflow:auto}main,.nav{opacity:1!important}main{transform:none!important}.hero-noscript{display:block!important}[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}.glass{background:rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.5)}`}</style>
+          <style>{`.splash,.splash-back,.actor{display:none}html{overflow:auto}body{overflow:auto}main,.nav{opacity:1!important}main{transform:none!important}.hero-noscript{display:block!important}.glance-note{opacity:1!important}.glance-note path{stroke-dashoffset:0}[data-reveal],[data-reveal] *{opacity:1!important;transform:none!important}.glass{background:rgba(255,255,255,.28);backdrop-filter:blur(18px) saturate(1.5)}`}</style>
         </noscript>
       </head>
       <body>

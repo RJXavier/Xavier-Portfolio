@@ -33,18 +33,32 @@ export default function Nav() {
   }, []);
 
   return (
-    <header className={`nav${compact ? " is-compact" : ""}`} data-glass-fade data-glass-overlay>
-      <Glass as="nav" className="nav-bar" radius="pill" tint={0.3} strength={0.9} aria-label="Sections">
-        <a className="nav-icon nav-home" href="#top" aria-label="Back to the top" title="Back to the top">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 11.5 12 5l8 6.5" />
-            <path d="M6.5 10v8.5h11V10" />
-          </svg>
-        </a>
-        <SlidingPill as="a" items={LINKS} active={active} className="nav-links" label="Sections" />
-        <ReplayButton className="nav-icon nav-replay" />
-      </Glass>
-    </header>
+    <>
+      {/* A frosted band across the top, so what scrolls under the nav fades out instead of clipping. */}
+      <div className={`nav-veil${compact ? " is-on" : ""}`} aria-hidden="true" />
+      <header className={`nav${compact ? " is-compact" : ""}`} data-glass-fade data-glass-overlay>
+        <Glass as="nav" className="nav-bar" radius="pill" tint={0.3} strength={0.9} aria-label="Sections">
+          <a className="nav-icon nav-home" href="#top" aria-label="Back to the top" title="Back to the top">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 11.5 12 5l8 6.5" />
+              <path d="M6.5 10v8.5h11V10" />
+            </svg>
+          </a>
+          <SlidingPill as="a" items={LINKS} active={active} className="nav-links" label="Sections" />
+          <ReplayButton className="nav-icon nav-replay" />
+        </Glass>
+      </header>
+    </>
   );
 }
 
@@ -58,7 +72,17 @@ export function ReplayButton({ className, label }: { className?: string; label?:
       aria-label={label ? undefined : "Replay the intro"}
       title="Replay the intro"
     >
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+      <svg
+        viewBox="0 0 24 24"
+        width="18"
+        height="18"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
         <path d="M4 12a8 8 0 1 0 2.4-5.7" />
         <path d="M4 4v4.5h4.5" />
       </svg>

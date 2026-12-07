@@ -25,7 +25,10 @@
   --cream: #fbf8f2;
   --silver: conic-gradient(from 200deg, #f5f6f4, #aeb4ad, #f5f6f4, #d6dad4, #f5f6f4, #aeb4ad, #f5f6f4);
   --name-ar: 2.75; /* the name lettering's width / height; set from the real lettering once drawn */
-  --gutter: clamp(20px, 6vw, 96px);
+  /* The page's side margin. On wide screens it grows so every section's content sits in the same
+     centred column (--col); full-bleed pieces (the marquee, the project rail) reach past it. */
+  --col: 1280px;
+  --gutter: max(clamp(20px, 6vw, 96px), (100vw - var(--col)) / 2);
 }
 
 *,
@@ -52,6 +55,7 @@ body {
   min-height: 100vh;
   font-size: 17px;
   line-height: 1.55;
+  text-wrap: pretty; /* no one-word last lines */
 }
 
 img {
@@ -153,17 +157,6 @@ html.no-glass .glass {
   backdrop-filter: blur(22px) saturate(1.6);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.01em;
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -197,11 +190,6 @@ html.no-glass .glass {
   font-size: 13px;
 }
 
-.btn-big {
-  padding: 18px 28px;
-  font-size: 17px;
-}
-
 .tone {
   display: inline-block;
   width: 12px;
@@ -211,13 +199,14 @@ html.no-glass .glass {
   box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.7);
 }
 
-.tone-aqua { background: #22d3ee; }
-.tone-pink { background: #f472b6; }
-.tone-lime { background: #a3e635; }
-.tone-lilac { background: #a78bfa; }
-.tone-silver { background: #cbd5e1; }
-.tone-navy { background: #3b4bd8; }
-.tone-teal { background: #14b8a6; }
+/* Tones, kept to the site's palette: moss, walnut, sage and sterling. */
+.tone-aqua { background: var(--accent); }
+.tone-pink { background: var(--walnut); }
+.tone-lime { background: #7f9a6e; }
+.tone-lilac { background: #9aa3a0; }
+.tone-silver { background: #c4cac6; }
+.tone-navy { background: var(--ink); }
+.tone-teal { background: #3f7a5c; }
 
 /* --------------------------------------------------------------------------
    Splash, the shared actors (name + portrait) and the entry transition
@@ -416,7 +405,7 @@ html.no-glass .glass {
   font-style: normal;
 }
 
-/* Top: the tools I use, on white brushed-silver tape. Bottom: a bit about me, on a strip of glass. */
+/* Top: me in a few words, on white brushed-silver tape. Bottom: a welcome, on a strip of glass. */
 .tape-tools {
   top: 3vh;
   rotate: 3deg;
@@ -433,7 +422,7 @@ html.no-glass .glass {
 }
 
 .tape-about {
-  bottom: 4vh;
+  bottom: 7vh;
   rotate: -3deg;
   color: var(--accent);
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
@@ -502,11 +491,11 @@ html.no-glass .glass {
   width: 100%;
 }
 
-/* "rub the glass", off the portrait's lower left until it's been rubbed. */
+/* "rub the glass", off the portrait's left until it's been rubbed. */
 .face-hint {
   position: absolute;
-  right: 92%;
-  bottom: 4%;
+  right: 96%;
+  bottom: 42%;
   transition: opacity 0.6s ease;
 }
 
@@ -524,21 +513,22 @@ html.no-glass .glass {
   }
 }
 
-/* The name, as big as the screen allows between the portrait and the bottom tape; the peel-me
-   sticker is slapped on its lower right corner, like a seal on a poster. */
+/* The name, as big as the screen allows between the tapes, tucked up under the portrait (it may
+   run under the glass; the glass bends it). */
 .splash-stage {
   position: relative;
+  margin-top: calc(clamp(130px, 22vh, 220px) * -0.5);
 }
 
 .splash-name-slot {
-  width: min(90vw, 1080px, 38vh * var(--name-ar));
+  width: min(96vw, 1560px, 50vh * var(--name-ar));
 }
 
-/* Small typewritten labels pinned beside things: "drag me", "scroll". */
+/* Small spaced-caps labels pinned beside things: "drag me", "scroll". */
 .splash-tag {
   margin: 0;
-  font: 800 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
-  letter-spacing: 0.14em;
+  font: 800 12px/1 var(--body);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
   white-space: nowrap;
@@ -563,111 +553,70 @@ html.no-glass .glass {
   opacity: 0;
 }
 
-/* Back on the splash after a replay: scroll (either way) to return. A mouse whose wheel rolls up. */
-.splash-foot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: max(4vh, 24px);
-  display: flex;
-  justify-content: center;
-}
-
-.splash-scroll {
-  display: flex;
-  flex-direction: column;
+/* "scroll up ↑" / "scroll down ↓": a spaced-caps label with a small arrow nudging the way to go. */
+.scroll-cue {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.55em;
+  margin: 0;
   padding: 6px 10px;
   border: 0;
   background: none;
+  font: 800 11px/1 var(--body);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: var(--ink);
-  opacity: 0.3;
+  white-space: nowrap;
+}
+
+.scroll-cue b {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: 0;
+  color: var(--accent);
+  animation: nudge-y 1.6s ease-in-out infinite;
+}
+
+/* On the splash after a replay: just above the portrait. */
+.splash-scroll {
+  position: absolute;
+  inset: auto 0 calc(100% + clamp(4px, 1vh, 12px));
+  width: max-content;
+  margin-inline: auto;
+  opacity: 0.4;
   cursor: pointer;
   pointer-events: auto;
-  transition: opacity 0.3s ease;
 }
 
-.splash-scroll:hover {
-  opacity: 0.7;
+.splash-scroll b {
+  animation-name: nudge-up;
 }
 
-.splash-scroll .splash-tag {
-  font-size: 10px;
+.splash-scroll:hover,
+.splash-scroll:focus-visible {
+  opacity: 0.8;
 }
 
-/* A mouse outline whose wheel rolls up (on the splash) or down (in the hero). */
-.scroll-mouse {
-  position: relative;
-  display: block;
-  width: 20px;
-  height: 31px;
-  border: 1.5px solid currentColor;
-  border-radius: 11px;
-}
-
-.scroll-mouse i {
-  position: absolute;
-  left: 50%;
-  top: 16px;
-  width: 3px;
-  height: 6px;
-  margin-left: -1.5px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: wheel-up 1.8s cubic-bezier(0.5, 0, 0.3, 1) infinite;
-}
-
-.scroll-mouse.is-down i {
-  top: 6px;
-  animation-name: wheel-down;
-}
-
-@keyframes wheel-up {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  80%,
-  100% {
-    translate: 0 -10px;
-    opacity: 0;
-  }
-}
-
-@keyframes wheel-down {
-  0% {
-    translate: 0 0;
-    opacity: 0;
-  }
-  25% {
-    opacity: 1;
-  }
-  80%,
-  100% {
-    translate: 0 10px;
-    opacity: 0;
-  }
-}
-
-/* The hero's mouse: under the poster, gone as soon as you start scrolling (--hp is scroll progress). */
+/* The hero's: under the poster, gone as soon as you start scrolling (--hp is scroll progress). */
 .hero-scroll {
   position: absolute;
   z-index: 31;
   left: 50%;
   bottom: clamp(104px, 15vh, 140px);
   translate: -50% 0;
-  color: var(--ink);
-  opacity: clamp(0, 0.28 - var(--hp) * 5, 0.28);
+  opacity: clamp(0, 0.4 - var(--hp) * 6, 0.4);
   pointer-events: none;
 }
 
 @media (pointer: coarse), (max-width: 699px) {
   .hero-scroll {
     display: none;
+  }
+}
+
+@keyframes nudge-up {
+  50% {
+    translate: 0 -4px;
   }
 }
 
@@ -678,24 +627,20 @@ html.no-glass .glass {
 }
 
 /* "welcome to my portfolio / peel me": the sticker you peel off to get in (PeelSticker.tsx). */
+/* The peel-me sticker sits square on the middle of the bottom tape (whose middle is 25px above its
+   bottom edge, 7vh up from the screen's). */
 .splash-peel {
   position: absolute;
-  right: -3%;
-  bottom: -11%;
-}
-
-@media (max-height: 760px) {
-  .splash-peel {
-    bottom: -3%;
-  }
+  left: 50%;
+  bottom: calc(7vh + 25px);
+  translate: -50% 50%;
 }
 
 @media (max-width: 699px) {
   .splash-peel {
-    position: static;
-    display: flex;
-    justify-content: center;
-    margin-top: 18px;
+    top: calc(87vh + 25px);
+    bottom: auto;
+    translate: -50% -50%;
   }
 }
 
@@ -801,115 +746,51 @@ html.no-glass .glass {
     opacity 0.4s ease 0.85s;
 }
 
-/* Stuck back on (the hero's stickers come back after carrying you to their section). */
-.peel-sticker.is-restuck {
-  animation: restick 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+/* Liquid metal: the name's metal poured into a disc (PeelSticker's `metal`), lettered in deep green
+   with a light edge so it reads on the bright and the dark bands alike. Under the canvas, a plain
+   silver sweep stands in where WebGL isn't available. */
+.peel-sticker.badge-metal {
+  color: #123f2b;
+  /* The shadow is cast by the whole sticker, so while it's peeling it follows the part still stuck
+     down (a box-shadow on the face would be cut square by the fold's clip). */
+  filter: drop-shadow(0 12px 12px rgba(40, 52, 40, 0.28));
 }
 
-@keyframes restick {
-  from {
-    opacity: 0;
-    scale: 1.6;
-  }
+.peel-sticker.badge-metal .peel-base {
+  background: conic-gradient(from 20deg, #f4f5f4, #a9b0ac, #ffffff, #8e9691, #eceeec, #b9bfbb, #ffffff, #9ea6a1, #f4f5f4);
+  box-shadow: none;
 }
 
-.peel-sticker.badge-walnut .peel-base {
-  background: var(--walnut);
-  box-shadow: 0 24px 40px -22px rgba(70, 50, 34, 0.8);
-}
-
-.peel-sticker.badge-walnut text,
-.peel-sticker.badge-walnut .peel-mark {
-  fill: #e8d3b8;
-}
-
-/* Sparkles on the rim, each turning slowly on the spot. */
-.peel-base svg.peel-marks {
-  animation: none;
-}
-
-.peel-mark {
-  fill: currentColor;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mark-turn 7s linear infinite;
-}
-
-.peel-mark:nth-of-type(1) {
-  animation-direction: normal;
-}
-
-.peel-marks g:nth-child(2) .peel-mark {
-  animation-direction: reverse;
-}
-
-@keyframes mark-turn {
-  to {
-    rotate: 1turn;
-  }
-}
-
-/* Silver foil: crumpled (a lit noise texture laid over a silver sweep), with a sheen that slides
-   across it now and then. Lettered in green. */
-.peel-sticker.badge-foil {
-  color: var(--accent);
-}
-
-.peel-sticker.badge-foil .peel-base {
-  overflow: hidden;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='3' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='2.4'%3E%3CfeDistantLight azimuth='225' elevation='38'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23f)'/%3E%3C/svg%3E") center / cover,
-    conic-gradient(from 20deg, #f7f8f7, #aeb5b1, #ffffff, #949c97, #eef0ee, #bfc5c1, #ffffff, #a2aaa5, #f7f8f7);
-  background-blend-mode: soft-light, normal;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.8),
-    inset 0 -8px 16px rgba(40, 52, 40, 0.14),
-    0 24px 40px -22px rgba(40, 52, 40, 0.7);
-}
-
-.peel-sticker.badge-foil .peel-base::after {
-  content: "";
+.peel-metal {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.85) 48%, rgba(220, 240, 235, 0.4) 52%, transparent 64%);
-  background-size: 260% 100%;
-  mix-blend-mode: overlay;
-  animation: foil-sheen 5s ease-in-out 1.6s infinite;
-  pointer-events: none;
 }
 
-@keyframes foil-sheen {
-  0% {
-    background-position: 130% 0;
-  }
-  45%,
-  100% {
-    background-position: -30% 0;
-  }
+.peel-sticker.badge-metal .peel-base:has(.peel-metal canvas) {
+  background: none;
 }
 
-.peel-sticker.badge-foil text,
-.peel-sticker.badge-foil .peel-mark {
-  fill: var(--accent);
+.peel-metal canvas {
+  filter: none;
 }
 
-/* Brushed silver, lettered in green and walnut. */
-.peel-sticker.badge-silver {
-  color: var(--accent);
+/* The label sits over the canvas (the rim's text already does, coming after it). */
+.peel-sticker.badge-metal .peel-label {
+  position: relative;
 }
 
-.peel-sticker.badge-silver .peel-base {
-  background: var(--silver);
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.7),
-    inset 0 -6px 14px rgba(40, 52, 40, 0.12),
-    0 24px 40px -22px rgba(40, 52, 40, 0.7);
+.peel-sticker.badge-metal text {
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
 }
 
-.peel-sticker.badge-silver text,
-.peel-sticker.badge-silver .peel-mark {
-  fill: var(--walnut);
+.peel-sticker.badge-metal .peel-label {
+  text-shadow:
+    0 0 6px rgba(255, 255, 255, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .splash.is-leaving .peel-sticker:not(.is-peeled) {
@@ -1004,14 +885,14 @@ html.no-glass .glass {
 
 .drag-sticker-2 {
   --r: 4deg;
-  left: 8vw;
-  top: 73vh;
+  left: 5vw;
+  top: 78vh;
 }
 
 /* Narrower screens: the name takes more of the width, so the lower pair drops below it. */
 @media (min-width: 700px) and (max-width: 1100px) {
   .drag-sticker-2 {
-    top: 75vh;
+    top: 79vh;
   }
 }
 
@@ -1044,18 +925,18 @@ html.no-glass .glass {
 
   .drag-sticker-0 {
     left: 4vw;
-    top: 67vh;
+    top: 58vh;
   }
 
   .drag-sticker-1 {
     right: 4vw;
-    top: 74vh;
+    top: 65vh;
   }
 
   .drag-sticker-2 {
     right: auto;
     left: 8vw;
-    top: 81vh;
+    top: 72vh;
   }
 
   .peel-sticker {
@@ -1091,15 +972,6 @@ html.handoff-done #top .sticker-pos {
   translate: 0 -18px;
   filter: blur(8px);
   transition-duration: 0.5s, 0.7s, 0.5s;
-}
-
-.splash-kicker {
-  margin: 0;
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 
 /* The page waits behind the splash, then rises in under the name as it lands. */
@@ -1175,6 +1047,7 @@ html.splash-seen .nav {
 
 .section-head p {
   max-width: 56ch;
+  text-wrap: pretty;
   margin: 18px 0 0;
   font-size: clamp(17px, 1.5vw, 20px);
   font-weight: 600;
@@ -1229,14 +1102,34 @@ html.splash-seen .nav {
   transform: translateY(14px);
 }
 
+/* Sections sit a steady distance apart: two of these paddings, about 200px on a laptop. */
 .section {
   position: relative;
-  padding: clamp(110px, 16vh, 180px) var(--gutter);
+  padding: clamp(80px, 11vh, 130px) var(--gutter);
 }
 
 /* --------------------------------------------------------------------------
    Nav
    -------------------------------------------------------------------------- */
+
+.nav-veil {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 39; /* over the page and the hero's actors (30, 31), under the nav (40) */
+  height: 104px;
+  pointer-events: none;
+  background: linear-gradient(rgba(251, 251, 249, 0.78), rgba(251, 251, 249, 0));
+  -webkit-backdrop-filter: blur(10px) saturate(1.2);
+  backdrop-filter: blur(10px) saturate(1.2);
+  -webkit-mask-image: linear-gradient(#000 40%, transparent);
+  mask-image: linear-gradient(#000 40%, transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+html.entered .nav-veil.is-on {
+  opacity: 1;
+}
 
 .nav {
   position: fixed;
@@ -1340,7 +1233,7 @@ html.splash-seen .nav {
   --nw: min(122vw, (100svh - 280px) * var(--name-ar));
   --nh: calc(var(--nw) / var(--name-ar));
   --poster-top: max(clamp(84px, 11vh, 110px), calc((100svh - var(--nh)) / 2 - 40px));
-  /* The link stickers sit on a line just above the ribbon, under the name. */
+  /* The bubbles and the résumé sticker sit on a line just above the ribbon, under the name. */
   --badge: clamp(92px, 8.6vw, 126px);
   --badge-bottom: calc(clamp(20px, 4vh, 40px) + 74px);
   position: relative;
@@ -1384,8 +1277,8 @@ html.splash-seen .nav {
   align-items: center;
   gap: 10px;
   margin: 0;
-  font: 800 12px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
-  letter-spacing: 0.14em;
+  font: 800 12px/1 var(--body);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -1504,15 +1397,144 @@ html.splash-seen .nav {
   background: var(--accent);
 }
 
-/* Round link stickers stamped over the end of the name, their rims of text always turning. */
+/* At a glance: four notes pencilled in the corners round the name, each with a hand-drawn arrow
+   pointing at it. They're placed against the screen's edges (--edge is the screen's left edge in the
+   poster's own coordinates), and above or below the name in % of its height. */
+.glance {
+  --edge: calc(var(--nw) / 2 - 50vw + clamp(20px, 3.4vw, 52px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.glance-note {
+  position: absolute;
+  max-width: 15em;
+  font: 800 clamp(10.5px, 0.85vw, 12px) / 1.45 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.glance-note svg {
+  position: absolute;
+  width: 52px;
+  height: 36px;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.glance-0,
+.glance-2 {
+  left: var(--edge);
+}
+
+.glance-1,
+.glance-3 {
+  right: var(--edge);
+  text-align: right;
+}
+
+/* The upper pair hang just under the nav, however far down the name starts. */
+.glance-0,
+.glance-1 {
+  top: max(calc(100px - var(--poster-top)), -90px);
+}
+
+/* The lower pair sit on the line just above the ribbon (the poster's own top taken back off). */
+.glance-2,
+.glance-3 {
+  top: calc(100svh - var(--poster-top) - var(--badge-bottom) - 3.6em);
+  max-width: 10.5em;
+}
+
+/* Tall screens have room to spare under the name: the lower pair sit just below it instead, clear
+   of the bubbles. */
+@media (min-width: 700px) and (max-aspect-ratio: 5/4) {
+  .glance-2,
+  .glance-3 {
+    top: calc(100% + 52px);
+  }
+}
+
+/* Each arrow leaves its note on the side nearest the name and curls in towards the middle. */
+.glance-0 svg {
+  top: calc(100% + 4px);
+  left: 46%;
+}
+
+.glance-1 svg {
+  top: calc(100% + 4px);
+  right: 46%;
+  scale: -1 1;
+}
+
+.glance-2 svg {
+  bottom: calc(100% + 4px);
+  left: 46%;
+  scale: 1 -1;
+}
+
+.glance-3 svg {
+  bottom: calc(100% + 4px);
+  right: 46%;
+  scale: -1 -1;
+}
+
+/* Once the name lands they fade in one by one, and each arrow is drawn after its note. */
+.glance-note {
+  opacity: 0;
+}
+
+.glance-note path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+html.entered .glance-note {
+  animation: glance-in 0.7s ease both;
+  animation-delay: calc(1.15s + var(--i) * 0.12s);
+}
+
+html.entered .glance-note path {
+  animation: glance-draw 0.6s ease-out both;
+  animation-delay: calc(1.45s + var(--i) * 0.12s);
+}
+
+html.entered .glance-note path + path {
+  animation-delay: calc(1.95s + var(--i) * 0.12s);
+  animation-duration: 0.25s;
+}
+
+@keyframes glance-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes glance-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The bubbles and the résumé sticker, under the name. */
 .poster-links {
   display: contents;
 }
 
-/* Each link sticker is placed (and tilted) by its wrapper, and peels like the splash's (PeelSticker).
-   They're placed against the screen, not the name: --x from the middle of the screen, and their
-   bottoms just above the ribbon (the poster's own top is taken back off, as they live inside it). */
-.badge-pos,
+/* The résumé sticker, placed against the screen rather than the name: --x from the middle of the
+   screen, its bottom just above the ribbon (the poster's own top is taken back off, as it lives
+   inside it). */
 .poster-badge {
   position: absolute;
   left: calc(50% + var(--x));
@@ -1520,26 +1542,16 @@ html.splash-seen .nav {
   rotate: var(--r);
 }
 
-.badge-pos .peel-sticker {
-  --size: var(--badge);
-  rotate: none;
-  animation: none;
-}
-
-.badge-pos .peel-sticker.is-restuck {
-  animation: restick 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-
-.badge-pos .peel-label {
-  max-width: 70%;
-  font-size: clamp(13px, 1.1vw, 16px);
-  line-height: 1.05;
-}
-
 /* The glass bubbles (GlassBubble.tsx). With a mouse WebGL draws the glass and the label inside it;
    otherwise this CSS glass and the HTML label stand in. */
+.bubble-pos {
+  --bubble: calc(var(--badge) * var(--k, 1.12));
+  position: absolute;
+  left: calc(var(--x) - var(--bubble) / 2);
+  top: calc(100svh - var(--badge-bottom) - var(--bubble) - var(--poster-top) + var(--dy, 0px));
+}
+
 .glass-bubble {
-  --bubble: calc(var(--badge) * 1.12);
   position: relative;
   display: block;
   width: var(--bubble);
@@ -1726,7 +1738,8 @@ html.splash-seen .nav {
   gap: 36px;
   padding-right: 36px;
   font: 800 clamp(15px, 1.5vw, 22px) / 1 var(--display);
-  letter-spacing: -0.01em;
+  letter-spacing: 0.04em;
+  text-transform: uppercase; /* like the splash's tapes */
   white-space: nowrap;
 }
 
@@ -1782,17 +1795,19 @@ html.entered .ribbon.pop {
     padding: 108px 0 116px;
   }
 
+  /* The name, then (in the page's flow, so the hero grows to fit) room for the portrait and
+     everything stacked under it. */
   .poster {
     position: relative;
     left: auto;
     top: auto;
     translate: none;
-    margin-bottom: 47vw; /* room for the portrait under the name */
+    aspect-ratio: auto;
   }
 
   .poster-top {
-    inset: auto 0 auto 0;
-    top: calc(100% + 47vw);
+    position: static;
+    margin-top: 47vw; /* room for the portrait under the name */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1809,7 +1824,7 @@ html.entered .ribbon.pop {
 
   .poster-face {
     left: 50%;
-    top: 76%;
+    top: calc(var(--nw) / var(--name-ar) * 0.76);
     width: 36%;
   }
 
@@ -1831,7 +1846,7 @@ html.entered .ribbon.pop {
   }
 
   .poster-badge,
-  .badge-pos {
+  .bubble-pos {
     position: relative;
     left: auto;
     top: auto;
@@ -1839,15 +1854,31 @@ html.entered .ribbon.pop {
     font-size: 13px;
   }
 
-  .badge-pos .peel-sticker {
-    --size: 104px;
-  }
-
-  .badge-pos .glass-bubble {
+  .bubble-pos {
     --bubble: 104px;
   }
 
   .hero-meta {
+    display: none;
+  }
+
+  /* The notes, in a little 2×2 block under the stickers, without their arrows. */
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    order: 1;
+    width: min(92vw, 380px);
+  }
+
+  .glance-note {
+    position: static;
+    max-width: none;
+    font-size: 10.5px;
+    text-align: center;
+  }
+
+  .glance-note svg {
     display: none;
   }
 }
@@ -1950,8 +1981,8 @@ html.entered .ribbon.pop {
 
 .stack-group h4 {
   margin: 0 0 10px;
-  font: 800 11px/1 ui-monospace, "Cascadia Mono", Consolas, monospace;
-  letter-spacing: 0.14em;
+  font: 800 12px/1 var(--body);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
@@ -2090,13 +2121,13 @@ html.entered .ribbon.pop {
 }
 
 /* Phone apps: two screens rise out of a wash of the project's colour. */
-.tone-wash-aqua { --wash: #22d3ee; }
-.tone-wash-pink { --wash: #f472b6; }
-.tone-wash-lime { --wash: #a3e635; }
-.tone-wash-lilac { --wash: #a78bfa; }
-.tone-wash-silver { --wash: #cbd5e1; }
-.tone-wash-navy { --wash: #3b4bd8; }
-.tone-wash-teal { --wash: #14b8a6; }
+.tone-wash-aqua { --wash: #a9c7b5; }
+.tone-wash-pink { --wash: #d2b89e; }
+.tone-wash-lime { --wash: #bccba6; }
+.tone-wash-lilac { --wash: #c4c9cf; }
+.tone-wash-silver { --wash: #d6dad4; }
+.tone-wash-navy { --wash: #a3b3a9; }
+.tone-wash-teal { --wash: #9cc2ae; }
 
 .project-shot.has-phones {
   background:
@@ -2255,7 +2286,7 @@ html.entered .ribbon.pop {
    -------------------------------------------------------------------------- */
 
 .timeline-block {
-  max-width: 1120px;
+  max-width: var(--col);
   margin-top: clamp(56px, 9vh, 100px);
 }
 
@@ -2419,7 +2450,7 @@ html.entered .ribbon.pop {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   gap: clamp(20px, 3vw, 40px);
   align-items: start;
-  max-width: 1240px;
+  max-width: var(--col);
   margin-top: clamp(44px, 7vh, 80px);
 }
 
@@ -2629,7 +2660,7 @@ html.entered .ribbon.pop {
 .ms-list {
   display: grid;
   gap: 16vh;
-  max-width: 1100px;
+  max-width: var(--col);
   margin: clamp(44px, 7vh, 80px) auto 0;
   padding: 0 0 10vh;
   list-style: none;
@@ -2712,6 +2743,16 @@ html.entered .ribbon.pop {
 
 .contact-word {
   width: min(86vw, 980px);
+}
+
+/* Without WebGL: "contact me." as plain type, on one line across the same width. */
+.contact-word .metal-fallback {
+  font-size: calc(min(86vw, 980px) / 10);
+  white-space: nowrap;
+}
+
+.metal:has(.metal-fallback) {
+  height: auto;
 }
 
 .contact-lead {

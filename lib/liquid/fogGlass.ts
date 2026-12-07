@@ -149,8 +149,15 @@ export function createFogGlass(canvas: HTMLCanvasElement): FogGlass | null {
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     },
+    // Free what we made but keep the context: React Strict Mode remounts on the same canvas, and
+    // getContext() would hand back a lost one.
     dispose() {
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gl.deleteTexture(sceneTex);
+      gl.deleteTexture(mistTex);
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(pr);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
     },
   };
 }

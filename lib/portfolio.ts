@@ -1,9 +1,9 @@
 /*
- * Every word on the site lives in this file.
+ * The site's content: profile, skills, projects, journey, certifications and milestones.
+ * (Section headings and a few small labels live in their section's file in components/liquid/.)
  *
- * Pictures: put an image in public/images/ and add its path as `src`
- * (for example  photo: "/images/profile.jpg"). Anything without a src
- * shows a placeholder instead.
+ * Pictures go in public/images/; point at them by path, e.g. "/images/profile.jpg". A project
+ * without a picture shows a tinted placeholder.
  *
  * Links: a link set to "" is hidden, so nothing on the site points nowhere.
  */
@@ -17,21 +17,29 @@ export type Link = { label: string; href: string };
 
 export const PROFILE = {
   name: "Raj Xavier Rozario",
-  short: "xavier", // used in the first section: "hi, i'm xavier."
-  role: "Software Engineer · IT Support · Data Analyst",
-  location: "Sydney, NSW",
-  status: "online & open to full-time roles",
-  intro:
-    "Master of IT with Distinction from the UOW. I've built Django APIs and React dashboards, co-authored three deep learning papers, and developed various web and mobile apps.",
-  photo: "/images/profile.jpg", // shown in the hero polaroid
-  resume: "", // e.g. "/resume.pdf" — the button only shows once this is set
+  role: "Software Engineer · IT Support · Data Analyst", // each one becomes a sticker
+  photo: "/images/profile.jpg", // behind the fogged glass portrait
+  resume: "", // e.g. "/resume.pdf"; the résumé sticker and button only show once this is set
   email: "rajrozario2024@gmail.com",
   github: "https://github.com/RJXavier",
+  // Me in a few words, for the splash's top tape.
+  facts: [
+    "Based in NSW",
+    "Master of IT @ UOW",
+    "Graduated with Distinction",
+    "3 deep learning papers",
+    "Google IT Support certified",
+    "Python · React · Kotlin · SQL",
+    "Built end to end apps & dashboards",
+    "Open to full-time roles",
+  ],
+  // At a glance, for the hero: what a recruiter looks for first.
+  glance: ["has a Master's in IT", "building cool & functional apps", "enthusiastic to learn more", "loves designing"],
   linkedin: "https://www.linkedin.com/in/raj-xavier-rozario-949459252/",
 };
 
 /* ------------------------------------------------------------------ */
-/* Tech stack                                                          */
+/* Toolkit                                                             */
 /* ------------------------------------------------------------------ */
 
 export type SkillGroup = { title: string; items: string[] };
@@ -39,33 +47,33 @@ export type SkillGroup = { title: string; items: string[] };
 /** The toolkit, in three kinds of work, each split into a few smaller groups. */
 export const SKILL_FAMILIES: { title: string; tone: Tone; blurb: string; groups: SkillGroup[] }[] = [
   {
-    title: "Building software",
+    title: "Development",
     tone: "aqua",
-    blurb: "Web, mobile and game builds, from API to interface.",
+    blurb: "Web and mobile builds, from API to interface.",
     groups: [
-      { title: "Languages", items: ["Python", "Java", "C#", "Kotlin", "JavaScript", "TypeScript"] },
-      { title: "Frameworks", items: ["React", "Next.js", "Django", "FastAPI", "REST APIs", "Jetpack Compose", "Unity", "Godot"] },
-      { title: "How I ship", items: ["Git & GitHub", "Unit testing", "Agile & Waterfall", "Jira", "Figma", "Android Studio"] },
+      { title: "Languages", items: ["Python", "C#", "Kotlin", "JavaScript", "TypeScript", "HTML", "CSS"] },
+      { title: "Frameworks", items: ["React", "Next.js", "Django", "FastAPI", "REST APIs", "Jetpack Compose", "Godot"] },
+      { title: "Methods", items: ["Git", "Adobe Creative Suite", "Agile & Waterfall", "Jira", "Figma", "Android Studio", "Testing"] },
     ],
   },
   {
-    title: "Making sense of data",
+    title: "Analysis",
     tone: "pink",
     blurb: "Cleaning, modelling and reporting on data.",
     groups: [
       { title: "Analysis & BI", items: ["SQL", "R", "Pandas", "NumPy", "Excel", "Power BI", "Tableau"] },
-      { title: "Machine learning", items: ["scikit-learn", "TensorFlow", "PyTorch", "OpenCV", "YOLO & CNNs", "Google Colab", "Anaconda"] },
-      { title: "Databases & big data", items: ["MySQL", "Oracle DB", "SQLAlchemy", "SQLite / Room", "Hadoop", "Spark", "Hive"] },
+      { title: "Machine learning", items: ["Scikit-Learn", "TensorFlow", "PyTorch", "OpenCV", "YOLO & CNNs", "Google Colab", "Anaconda"] },
+      { title: "Databases & big data", items: ["MySQL", "Oracle DB", "SQLAlchemy", "SQLite | Room", "Hadoop", "Spark", "Hive"] },
     ],
   },
   {
-    title: "Supporting systems",
+    title: "Support",
     tone: "lime",
     blurb: "Keeping people, devices and networks running.",
     groups: [
-      { title: "Help desk", items: ["Troubleshooting", "Hardware setup", "Ticketing & remote support", "User access management", "Microsoft 365", "IT documentation"] },
-      { title: "Systems & networks", items: ["System administration", "Active Directory", "TCP/IP, DNS & DHCP", "Network security", "Hyper-V"] },
-      { title: "Platforms & scripting", items: ["Windows", "Linux", "macOS", "Bash", "PowerShell", "Docker", "AWS basics"] },
+      { title: "Help desk", items: ["Troubleshooting", "Hardware Setup", "Ticketing & Remote Support", "User Access Management", "Microsoft 365", "IT Documentation"] },
+      { title: "Systems & networks", items: ["System Administration", "Active Directory", "TCP/IP, DNS & DHCP", "Network Security", "Hyper-V"] },
+      { title: "Platforms & scripting", items: ["Windows", "Linux", "macOS", "Bash", "PowerShell", "Docker", "AWS"] },
     ],
   },
 ];
@@ -76,7 +84,7 @@ export const SKILLS: { title: string; tone: Tone; blurb: string; items: string[]
 );
 
 /* ------------------------------------------------------------------ */
-/* Projects (digicams) — newest first                                  */
+/* Projects, newest first                                             */
 /* ------------------------------------------------------------------ */
 
 export type Category = "apps" | "games" | "ai" | "web" | "papers";
@@ -93,7 +101,7 @@ export type Project = {
   image?: string; // wide screenshot in public/images/projects/
   screens?: string[]; // phone screenshots, shown side by side in place of `image`
   imageFit?: "cover" | "contain"; // contain for diagrams that mustn't be cropped
-  summary: string; // shown on the flipped "playback" screen
+  summary: string;
   links: Link[];
 };
 
@@ -118,14 +126,14 @@ export const PROJECTS: Project[] = [
     id: "pet-mart",
     title: "Pet-Mart",
     stack: "Next.js · TypeScript",
-    role: "developer · team of three",
+    role: "developer · team of 2",
     year: "2026",
     tone: "pink",
     categories: ["web"],
     badge: "new",
     image: "/images/projects/pet-mart.webp",
     summary:
-      "A pet adoption and supplies store. It began as a three-person uni project and grew into a full shop: dog profiles, a cart drawer, checkout and an admin dashboard.",
+      "Began as a uni project and grew into a pet adoption and supplies store with dog profiles, a cart, checkout and an admin dashboard.",
     links: [{ label: "code", href: `${GH}/Pet-Mart` }],
   },
   {
@@ -138,7 +146,7 @@ export const PROJECTS: Project[] = [
     categories: ["apps"],
     screens: ["/images/projects/jets8-log.webp", "/images/projects/jets8-graph.webp"],
     summary:
-      "An offline, Y2K-inspired Android gym tracker. Log workouts, chase personal records and watch progress on hand-drawn charts.",
+      "An Android gym tracker. Log workouts, chase personal records and watch progress on hand-drawn charts.",
     links: [{ label: "code", href: `${GH}/JETS8` }],
   },
   {
@@ -151,7 +159,7 @@ export const PROJECTS: Project[] = [
     categories: ["games"],
     image: "/images/projects/little-acre-farm.webp",
     summary:
-      "A cozy farming game, ported from Unity to Godot. Seasons, weather, crops, a small economy and save files.",
+      "A cozy farming game in Godot. Seasons, weather, crops, a small economy and save files.",
     links: [
       { label: "play demo", href: `${GH}/Little_Acre_GODOT/releases` },
       { label: "code", href: `${GH}/Little_Acre_GODOT` },
@@ -168,7 +176,7 @@ export const PROJECTS: Project[] = [
     badge: "HD 90/100",
     screens: ["/images/projects/snapdish-snap.webp", "/images/projects/snapdish-recom.webp"],
     summary:
-      "Snap your fridge and get recipes ranked for you. YOLOv10-Nano spots 12 ingredients; I built the matching engine and dietary filters. Master's capstone.",
+      "Snap your fridge and get recipes ranked for you. Built the matching engine and dietary filters. Master's capstone.",
     links: [{ label: "code", href: `${GH}/SnapDish` }],
   },
   {
@@ -272,26 +280,15 @@ export const PROJECTS: Project[] = [
 
 
 /* ------------------------------------------------------------------ */
-/* "About me" stats on the back of the hero polaroid                   */
-/* ------------------------------------------------------------------ */
-
-export const HANDHELD_STATS = {
-  className: "IT, software & data",
-  level: "Master of IT, UOW · Distinction",
-  items: ["Python", "SQL", "Kotlin", "UI/UX", "AI"],
-  quest: "A full-time role",
-};
-
-/* ------------------------------------------------------------------ */
 /* Journey (oldest first — keep it in date order)                      */
 /* ------------------------------------------------------------------ */
 
 export type Step = {
   title: string;
-  where?: string; // leave out to hide the "platform" line on the ticket
+  where?: string; // leave out to hide the place line
   when?: string;
   status: "done" | "now" | "side"; // side = volunteering & leadership
-  description?: string; // shown on the ticket when the stop is clicked
+  description?: string;
 };
 
 // Names and dates synced with LinkedIn (Experience + Education), December 2026.
@@ -359,7 +356,7 @@ export const JOURNEY: { year: string; steps: Step[] }[] = [
         where: "AlgoSoft Technologies, Dhaka",
         when: "Oct 2022 – Nov 2023",
         status: "done",
-        description: "Refactored web modules into Django REST APIs, built React dashboards for stakeholders, and shipped releases through Dockerised staging.",
+        description: "Refactored web modules into Django REST APIs, built React dashboards for stakeholders, and shipped by Docker staging.",
       },
     ],
   },
@@ -468,7 +465,7 @@ export const NEXT_STEP: { title: string; where: string; description?: string } =
 };
 
 /* ------------------------------------------------------------------ */
-/* Certifications (CDs)                                                */
+/* Certifications, newest first                                       */
 /* ------------------------------------------------------------------ */
 
 export type Track = { name: string; href?: string };
@@ -674,21 +671,20 @@ export const CERTS: Cert[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/* Milestones (receipts)                                               */
+/* Milestones ("proud moments")                                       */
 /* ------------------------------------------------------------------ */
 
-export type Receipt = {
+export type Milestone = {
   id: string;
   store: string;
   year: string;
   title: string;
   line: [string, string]; // e.g. ["YEAR", "2024"]
   story: string;
-  link?: Link;
 };
 
 // Oldest first.
-export const MILESTONES: Receipt[] = [
+export const MILESTONES: Milestone[] = [
   {
     id: "papers",
     store: "Research",

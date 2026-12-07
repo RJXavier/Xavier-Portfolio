@@ -48,13 +48,15 @@ const ICONS: Record<string, ReactNode> = {
 export default function Contact() {
   const [ref, seen] = useInViewOnce<HTMLDivElement>("0px 0px -25% 0px");
   const [copied, setCopied] = useState(false);
+  const copiedTimer = useRef(0);
   const drops = useRef<HTMLDivElement>(null);
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.clearTimeout(copiedTimer.current);
+      copiedTimer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       window.location.href = MAILTO;
     }

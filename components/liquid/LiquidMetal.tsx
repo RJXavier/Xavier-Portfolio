@@ -155,9 +155,20 @@ export default function LiquidMetal({ source, className, play, delay = 0, tintMi
       io.disconnect();
       gl.deleteTexture(tex);
       gl.deleteProgram(program);
+      // Give the context back once the canvas has really gone (the splash's sticker comes and goes
+      // with every replay, and browsers only allow so many live contexts). Checked a tick later so
+      // a remount on the same canvas (React's strict mode) keeps it.
+      const lose = gl.getExtension("WEBGL_lose_context");
+      window.setTimeout(() => !canvas.isConnected && lose?.loseContext());
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [map]);
+
+  // Without WebGL it shows plain text instead, which is ready as soon as it's there.
+  useEffect(() => {
+    if (failed) onReady?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [failed]);
 
   const ratio = map ? `${map.width} / ${map.height}` : undefined;
   return (

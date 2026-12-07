@@ -10,9 +10,12 @@
  *  - time runs faster while you scroll, so the gradient "flows" with the page,
  *  - the plane turns and drifts with scroll progress and the pointer.
  * The canvas keeps its drawing buffer so the glass layer can sample it as a texture.
+ *
+ * Without WebGL (or if the gradient fails), it draws nothing and the CSS backdrop (.bg-fallback)
+ * underneath shows instead, rather than taking the page down with it.
  */
 
-import { useEffect, useRef } from "react";
+import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 import { ShaderGradient, ShaderGradientCanvas } from "@shadergradient/react";
@@ -121,21 +124,49 @@ function Driver() {
   return null;
 }
 
+/** Whether this browser can give us a WebGL context at all. */
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl2") ?? c.getContext("webgl");
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    return !!gl;
+  } catch {
+    return false;
+  }
+}
+
+/** Swallows a failure inside the gradient so the rest of the page carries on. */
+class Fallback extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
+
 export default function GradientCanvas() {
+  const [ok, setOk] = useState(false);
+  useEffect(() => setOk(hasWebGL()), []);
+  if (!ok) return null;
   return (
-    <div className="gradient-bg" aria-hidden="true">
-      <ShaderGradientCanvas
-        style={{ position: "absolute", inset: 0 }}
-        pixelDensity={1}
-        fov={45}
-        lazyLoad={false}
-        pointerEvents="none"
-        preserveDrawingBuffer
-        powerPreference="high-performance"
-      >
-        <ShaderGradient {...(GRADIENT as Record<string, unknown>)} />
-        <Driver />
-      </ShaderGradientCanvas>
-    </div>
+    <Fallback>
+      <div className="gradient-bg" aria-hidden="true">
+        <ShaderGradientCanvas
+          style={{ position: "absolute", inset: 0 }}
+          pixelDensity={1}
+          fov={45}
+          lazyLoad={false}
+          pointerEvents="none"
+          preserveDrawingBuffer
+          powerPreference="high-performance"
+        >
+          <ShaderGradient {...(GRADIENT as Record<string, unknown>)} />
+          <Driver />
+        </ShaderGradientCanvas>
+      </div>
+    </Fallback>
   );
 }

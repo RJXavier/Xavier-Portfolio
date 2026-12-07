@@ -1,8 +1,7 @@
 "use client";
 
 /*
- * A round sticker you peel off: the splash's "welcome to my portfolio" (peel it to get in), and the
- * hero's "see the work" / "contact me" (peel one to be carried to that section).
+ * The splash's round "peel me" sticker: peel it off to get in.
  *
  * The peel is real paper folding: grab the sticker and drag, and the part between where you grabbed
  * it and a fold line folds back over, showing its white backing. The fold line is the
@@ -11,10 +10,12 @@
  *   - the flap is a copy (the backing) clipped to P's side, then mirrored across the line.
  * Hovering curls up the edge nearest the pointer. Pull it past about halfway and let go (or just
  * click it, or press Enter) and it peels right off and flies away, and `onPeeled` runs; let go
- * earlier and it smooths back down. With `resetAfter`, it sticks itself back on after that long.
+ * earlier and it smooths back down. With `metal`, its face is a disc of liquid metal (the name's
+ * shader) instead of a flat colour.
  */
 
 import { useEffect, useId, useRef, type CSSProperties, type ReactNode } from "react";
+import LiquidMetal from "./LiquidMetal";
 import { liquid } from "@/lib/liquid/store";
 import { damp, onTick } from "@/lib/liquid/ticker";
 
@@ -46,31 +47,29 @@ function halfPlane(size: number, m: V, n: V, side: 1 | -1) {
   return `polygon(${out.map((p) => `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`).join(", ")})`;
 }
 
-// A four-pointed sparkle, unit size, centred on 0,0.
-const SPARK = "M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z";
-// Without rim text, a few sparkles sit on the rim instead, each turning on the spot: a big one up
-// on the left, a small one down on the right, and a tiny one just off it (in the 140 box).
-const MARKS = [
-  { x: 33, y: 37, s: 11, d: "7s" },
-  { x: 106, y: 101, s: 7, d: "9s" },
-  { x: 116, y: 80, s: 3.6, d: "5s" },
-];
+// The liquid-metal face: a disc, a hair inside the sticker's edge, bevelled like the name.
+const DISC = {
+  kind: "svg" as const,
+  svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#000"/></svg>`,
+  size: 360,
+};
+const DISC_PARAMS = { patternScale: 1.5, refraction: 0.022, edge: 0.18, liquid: 0.09 };
 
 type Props = {
-  /** Text that runs round the rim; without it, the rim gets turning sparkles instead. */
-  ring?: string;
+  /** Text that runs round the rim. */
+  ring: string;
   label: ReactNode;
   ariaLabel: string;
   onPeeled: () => void;
   ready?: boolean;
-  href?: string;
   className?: string;
   style?: CSSProperties;
-  resetAfter?: number;
+  /** A face of liquid metal instead of a flat colour. */
+  metal?: boolean;
 };
 
-export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = true, href, className = "", style, resetAfter }: Props) {
-  const ref = useRef<HTMLElement>(null);
+export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = true, className = "", style, metal }: Props) {
+  const ref = useRef<HTMLButtonElement>(null);
   const base = useRef<HTMLSpanElement>(null);
   const ringText = useRef<SVGTextElement>(null);
   const flap = useRef<HTMLSpanElement>(null);
@@ -83,7 +82,6 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
   // The rim's text is stretched to go once round; a long one would be squeezed until its letters
   // touch, so shrink its type until it fits with some air between the letters.
   useEffect(() => {
-    if (!ring) return;
     let live = true;
     document.fonts.ready.then(() => {
       const t = ringText.current;
@@ -111,7 +109,6 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
     let grab: { id: number; x: number; y: number; v0: V } | null = null;
     let done = false;
     let lambda = 14;
-    let resetTimer = 0;
 
     const size = () => el.offsetWidth;
     const local = (e: PointerEvent): V => {
@@ -147,16 +144,6 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
       el.style.setProperty("--fly-x", `${(dir.x * 46).toFixed(1)}vmax`);
       el.style.setProperty("--fly-y", `${(dir.y * 46 - 12).toFixed(1)}vmax`);
       peeledRef.current();
-      if (resetAfter) {
-        resetTimer = window.setTimeout(() => {
-          done = false;
-          lambda = 14;
-          v.x = v.y = vt.x = vt.y = 0;
-          el.classList.remove("is-peeled");
-          el.classList.add("is-restuck");
-          window.setTimeout(() => el.classList.remove("is-restuck"), 800);
-        }, resetAfter);
-      }
     };
 
     const over = (e: PointerEvent) => {
@@ -256,7 +243,6 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
 
     return () => {
       stop();
-      window.clearTimeout(resetTimer);
       el.removeEventListener("pointerover", over);
       el.removeEventListener("pointermove", move);
       el.removeEventListener("pointerleave", leave);
@@ -266,40 +252,30 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
       el.removeEventListener("click", click);
       liquid.dragging = false;
     };
-  }, [resetAfter]);
+  }, []);
 
-  const Tag = href ? "a" : "button";
   return (
-    <Tag
-      ref={ref as never}
-      {...(href ? { href } : { type: "button" as const })}
+    <button
+      ref={ref}
+      type="button"
       className={`peel-sticker ${className}`}
       style={style}
       aria-label={ariaLabel}
       data-lens
     >
       <span className="peel-base" ref={base}>
-        {ring ? (
-          <svg viewBox="0 0 140 140" aria-hidden="true">
-            <defs>
-              <path id={id} d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0" />
-            </defs>
-            <text ref={ringText}>
-              {/* Stretched to go exactly once round the rim (2π × 53). */}
-              <textPath href={`#${id}`} textLength={RIM} lengthAdjust="spacing">
-                {ring}
-              </textPath>
-            </text>
-          </svg>
-        ) : (
-          <svg className="peel-marks" viewBox="0 0 140 140" aria-hidden="true">
-            {MARKS.map((m) => (
-              <g key={m.x} transform={`translate(${m.x} ${m.y}) scale(${m.s})`}>
-                <path className="peel-mark" d={SPARK} style={{ animationDuration: m.d }} />
-              </g>
-            ))}
-          </svg>
-        )}
+        {metal && <LiquidMetal className="peel-metal" source={DISC} tintMix={0.18} params={DISC_PARAMS} />}
+        <svg viewBox="0 0 140 140" aria-hidden="true">
+          <defs>
+            <path id={id} d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0" />
+          </defs>
+          <text ref={ringText}>
+            {/* Stretched to go exactly once round the rim (2π × 53). */}
+            <textPath href={`#${id}`} textLength={RIM} lengthAdjust="spacing">
+              {ring}
+            </textPath>
+          </text>
+        </svg>
         <span className="peel-label" aria-hidden="true">
           {label}
         </span>
@@ -307,6 +283,6 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
       <span className="peel-shadow" aria-hidden="true">
         <span className="peel-flap" ref={flap} />
       </span>
-    </Tag>
+    </button>
   );
 }

@@ -20,14 +20,14 @@ import { createFogGlass, GLASS_IN, GLASS_MARGIN, paintBackdrop, type FogGlass } 
 import { startGlassLayer } from "@/lib/liquid/glass";
 import { liquid, setPalette, startLiquidStore, type PaletteName } from "@/lib/liquid/store";
 import { clamp, damp, onTick } from "@/lib/liquid/ticker";
-import { HANDHELD_STATS, PROFILE, SKILLS } from "@/lib/portfolio";
+import { PROFILE } from "@/lib/portfolio";
 
 const GradientCanvas = dynamic(() => import("./GradientCanvas"), { ssr: false });
 
 const SEEN_KEY = "xavier-splash-seen";
 
 /** The full name, split over two lines for the metal lettering. */
-export const NAME_LINES = "raj xavier\nrozario.";
+const NAME_LINES = "raj xavier\nrozario.";
 
 export default function LiquidShell({ children }: { children: React.ReactNode }) {
   const glassHost = useRef<HTMLDivElement>(null);
@@ -591,19 +591,24 @@ function Splash({
       <div className={`splash-back${state}`} aria-hidden="true">
         <div className="grid-paper" />
         <div className="tape tape-tools">
-          <Tape items={TOOLS} />
+          <Tape items={ABOUT_ME} />
         </div>
         <div className="tape tape-about">
-          <Tape items={ABOUT} />
+          <Tape items={WELCOME} />
         </div>
       </div>
       <div className={`splash${state}`} role="dialog" aria-label="Welcome">
         <div className="splash-inner">
-          <p className="splash-kicker splash-fade">designed · {new Date().getFullYear()}</p>
           <div className="splash-face-wrap">
+            {/* Back on the splash after a replay: scroll (either way) to return. */}
+            {replayed && (
+              <button type="button" className="scroll-cue splash-scroll splash-fade" onClick={onEnter} disabled={!ready} aria-label="Back to the site">
+                scroll <b aria-hidden="true">↑</b>
+              </button>
+            )}
             <div id="splash-face-slot" className="face-slot" />
             <span className="splash-tag face-hint splash-fade" aria-hidden="true">
-              <b>↙</b> rub the glass
+              rub the glass <b>→</b>
             </span>
           </div>
           <h1 className="sr-only">
@@ -611,51 +616,35 @@ function Splash({
           </h1>
           <div className="splash-stage">
             <div id="splash-name-slot" className="name-slot splash-name-slot" />
-            {!replayed && (
-              <div className="splash-peel">
-                <PeelSticker
-                  className="badge-foil"
-                  ring="welcome to my portfolio ✦"
-                label={
-                  <>
-                    peel
-                    <br />
-                    me
-                  </>
-                }
-                  ariaLabel="Peel me: enter the portfolio"
-                  ready={ready}
-                  onPeeled={onEnter}
-                />
-              </div>
-            )}
           </div>
         </div>
+        {/* The way in, stuck on the middle of the bottom tape (the same on a replay). */}
+        <div className="splash-peel">
+          <PeelSticker
+            className="badge-metal"
+            metal
+            ring="welcome to my portfolio ✦"
+            label={
+              <>
+                peel
+                <br />
+                me
+              </>
+            }
+            ariaLabel="Peel me: enter the portfolio"
+            ready={ready}
+            onPeeled={onEnter}
+          />
+        </div>
         <SplashStickers leaving={entered} />
-        {replayed && (
-          <div className="splash-foot splash-fade">
-            <button type="button" className="splash-scroll" onClick={onEnter} disabled={!ready} aria-label="Back to the site">
-              <span className="scroll-mouse" aria-hidden="true">
-                <i />
-              </span>
-              <span className="splash-tag">scroll up</span>
-            </button>
-          </div>
-        )}
       </div>
     </>
   );
 }
 
-// The two tapes: the tools I use, and a bit about me.
-const TOOLS = SKILLS.flatMap((g) => g.items.slice(0, 4));
-const ABOUT = [
-  PROFILE.name,
-  `based in ${PROFILE.location}`,
-  HANDHELD_STATS.level,
-  "co-author of 3 deep learning papers",
-  "open to full-time roles",
-];
+// The two tapes: me in a few words, and a welcome.
+const ABOUT_ME = PROFILE.facts;
+const WELCOME = Array(4).fill("welcome to my portfolio");
 
 function Tape({ items }: { items: string[] }) {
   // Long enough to run past both edges of a wide screen, then doubled for a seamless loop.
