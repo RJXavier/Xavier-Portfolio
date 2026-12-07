@@ -64,6 +64,5 @@ Open http://localhost:3000. For a production build: `npm run build` then `npm st
 | `lib/liquid/glass.ts` | Liquid glass, ported onto one shared WebGL canvas |
 | `lib/liquid/ticker.ts`, `store.ts` | One animation loop for everything, and the shared state it reads |
 | `lib/portfolio.ts` | The content |
-| `mockups/` | The design explorations behind it: palettes, hero, splash, portrait and toolkit concepts |
 
 Fonts are Unbounded and Nunito, bundled through Fontsource so the build doesn't need the internet.
