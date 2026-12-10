@@ -906,13 +906,22 @@ html.no-glass .glass {
     bottom: auto;
   }
 
+  /* Portrait on top, the name clear underneath it at nearly full width. */
   .splash-face-wrap {
-    width: min(18vh, 160px);
+    width: min(48vw, 24vh, 200px);
   }
 
   .splash {
     place-items: start center;
-    padding-top: 12vh;
+    padding-top: 11vh;
+  }
+
+  .splash-stage {
+    margin-top: 2vh;
+  }
+
+  .splash-name-slot {
+    width: 92vw;
   }
 
   .splash-inner {
@@ -925,18 +934,18 @@ html.no-glass .glass {
 
   .drag-sticker-0 {
     left: 4vw;
-    top: 58vh;
+    top: 61vh;
   }
 
   .drag-sticker-1 {
     right: 4vw;
-    top: 65vh;
+    top: 68vh;
   }
 
   .drag-sticker-2 {
     right: auto;
     left: 8vw;
-    top: 72vh;
+    top: 75vh;
   }
 
   .peel-sticker {
@@ -1787,12 +1796,13 @@ html.entered .ribbon.pop {
    stickers, buttons and replay stacked below. */
 @media (max-width: 699px) {
   .hero {
-    --nw: 118vw;
+    --nw: 92vw;
+    --face: calc(var(--nw) * 0.46);
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    padding: 108px 0 116px;
+    padding: 104px 0 150px;
   }
 
   /* The name, then (in the page's flow, so the hero grows to fit) room for the portrait and
@@ -1807,7 +1817,7 @@ html.entered .ribbon.pop {
 
   .poster-top {
     position: static;
-    margin-top: 47vw; /* room for the portrait under the name */
+    margin-top: calc(var(--face) + 36px); /* room for the portrait under the name */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1824,8 +1834,8 @@ html.entered .ribbon.pop {
 
   .poster-face {
     left: 50%;
-    top: calc(var(--nw) / var(--name-ar) * 0.76);
-    width: 36%;
+    top: calc(var(--nw) / var(--name-ar) + 18px);
+    width: var(--face);
   }
 
   .sticker-pos {
@@ -2953,9 +2963,19 @@ html.has-glass .cursor-lens {
     grid-template-columns: 1fr;
   }
 
+  /* No stacking here: the cards are different heights, so one would show through the next. */
   .ms-item {
-    top: calc(84px + var(--i) * 14px);
+    position: static;
     height: auto;
+  }
+
+  .ms-card {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .ms-card > * {
+    opacity: 1;
   }
 
   .ms-card {
@@ -2964,7 +2984,33 @@ html.has-glass .cursor-lens {
   }
 
   .ms-list {
-    gap: 8vh;
+    gap: 18px;
+  }
+
+  /* The filters in one row you can swipe, rather than wrapping into a ragged block. */
+  .projects-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .filters {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* fade the far end so it reads as "swipe for more" */
+    -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
+    mask-image: linear-gradient(90deg, #000 80%, transparent);
+  }
+
+  .filters .sliding-item {
+    flex: none;
+  }
+
+  .contact-mail {
+    font-size: clamp(14px, 4.5vw, 30px);
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 
   .sliding-item {
@@ -2977,6 +3023,14 @@ html.has-glass .cursor-lens {
 @media (max-width: 520px) {
   .nav-links .sliding-item[data-id="certs"] {
     display: none;
+  }
+}
+
+/* Small phones: tighter nav pills so home, the four links and replay still fit. */
+@media (max-width: 380px) {
+  .nav .sliding-item {
+    padding: 9px 7px;
+    font-size: 12px;
   }
 }
 
