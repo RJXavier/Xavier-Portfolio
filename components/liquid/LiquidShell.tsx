@@ -249,6 +249,7 @@ function Actors({ onNameReady }: { onNameReady: () => void }) {
       <LiquidMetal
         source={{ kind: "text", text: NAME_LINES, font: "Unbounded", weight: 800, height: 240 }}
         play
+        first
         delay={0.15}
         tintMix={0.22}
         params={{ patternScale: 2.4, refraction: 0.018 }}

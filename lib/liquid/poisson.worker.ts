@@ -21,28 +21,29 @@ ctx.onmessage = (e) => {
   const inside = new Uint8Array(n);
   for (let i = 0; i < n; i++) inside[i] = alpha[i] > 8 ? 1 : 0;
 
-  const free = new Uint8Array(n); // inside and not on the boundary: the cells we solve
-  for (let y = 0; y < h; y++) {
-    for (let x = 0; x < w; x++) {
+  // The cells we solve: inside and not on the boundary. Only these are ever written; everything
+  // else stays 0, so looping over just them gives the same result as sweeping the whole canvas
+  // (a word covers a fraction of its box, so this is a few times faster).
+  const cells: number[] = [];
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
       const i = y * w + x;
       if (!inside[i]) continue;
-      let edge = x === 0 || y === 0 || x === w - 1 || y === h - 1;
+      let edge = false;
       for (let dy = -1; dy <= 1 && !edge; dy++)
         for (let dx = -1; dx <= 1 && !edge; dx++) if (!inside[i + dy * w + dx]) edge = true;
-      free[i] = edge ? 0 : 1;
+      if (!edge) cells.push(i);
     }
   }
+  const free = Int32Array.from(cells);
 
   let u = new Float32Array(n);
   let next = new Float32Array(n);
   const C = 0.01;
   for (let iter = 0; iter < 300; iter++) {
-    for (let y = 1; y < h - 1; y++) {
-      const row = y * w;
-      for (let x = 1; x < w - 1; x++) {
-        const i = row + x;
-        next[i] = free[i] ? (C + u[i + 1] + u[i - 1] + u[i + w] + u[i - w]) * 0.25 : 0;
-      }
+    for (let k = 0; k < free.length; k++) {
+      const i = free[k];
+      next[i] = (C + u[i + 1] + u[i - 1] + u[i + w] + u[i - w]) * 0.25;
     }
     const t = u;
     u = next;

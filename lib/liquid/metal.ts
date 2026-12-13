@@ -205,21 +205,36 @@ export type HeightMap = { width: number; height: number; data: Uint8ClampedArray
 const cache = new Map<string, Promise<HeightMap>>();
 let worker: Worker | null = null;
 let jobId = 0;
-const pending = new Map<number, (data: Uint8ClampedArray) => void>();
+
+// The worker bevels one shape at a time. Jobs wait here rather than in the worker's own queue so
+// the splash's (`first`) can jump ahead of the long strips further down the page.
+type Job = { id: number; width: number; height: number; alpha: Uint8ClampedArray; first: boolean; done: (data: Uint8ClampedArray) => void };
+const queue: Job[] = [];
+let running: Job | null = null;
 
 function getWorker() {
   if (!worker) {
     worker = new Worker(new URL("./poisson.worker.ts", import.meta.url));
     worker.onmessage = (e: MessageEvent<{ id: number; data: Uint8ClampedArray }>) => {
-      pending.get(e.data.id)?.(e.data.data);
-      pending.delete(e.data.id);
+      running?.done(e.data.data);
+      running = null;
+      next();
     };
   }
   return worker;
 }
 
-/** Draws the source as a shape, then bevels it in the worker. Results are cached by source. */
-export function loadHeightMap(src: MaskSource): Promise<HeightMap> {
+function next() {
+  if (running || !queue.length) return;
+  const i = Math.max(0, queue.findIndex((j) => j.first));
+  running = queue.splice(i, 1)[0];
+  const { id, width, height, alpha } = running;
+  getWorker().postMessage({ id, width, height, alpha }, [alpha.buffer]);
+}
+
+/** Draws the source as a shape, then bevels it in the worker. Results are cached by source.
+ * `first` puts it ahead of the other waiting shapes (for what's on screen straight away). */
+export function loadHeightMap(src: MaskSource, first = false): Promise<HeightMap> {
   const key = JSON.stringify(src);
   const hit = cache.get(key);
   if (hit) return hit;
@@ -260,10 +275,9 @@ export function loadHeightMap(src: MaskSource): Promise<HeightMap> {
     const rgba = ctx.getImageData(0, 0, width, height).data;
     const alpha = new Uint8ClampedArray(width * height);
     for (let i = 0; i < alpha.length; i++) alpha[i] = rgba[i * 4 + 3];
-    const id = ++jobId;
-    const data = await new Promise<Uint8ClampedArray>((resolve) => {
-      pending.set(id, resolve);
-      getWorker().postMessage({ id, width, height, alpha }, [alpha.buffer]);
+    const data = await new Promise<Uint8ClampedArray>((done) => {
+      queue.push({ id: ++jobId, width, height, alpha, first, done });
+      next();
     });
     return { width, height, data };
   })();

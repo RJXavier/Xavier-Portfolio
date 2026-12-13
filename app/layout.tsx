@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "Portfolio of Raj Xavier Rozario, software engineer, IT support and data analyst: projects, skills, certifications and experience.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff", colorScheme: "only light" };
 
 // Runs before the page paints: skip the splash if it already played this tab session (add ?intro to replay it).
 const splashCheck = `try{var q=location.search.indexOf("intro")>-1;if(q)sessionStorage.removeItem("xavier-splash-seen");if(sessionStorage.getItem("xavier-splash-seen")==="1"||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("splash-seen","entered")}catch(e){}`;

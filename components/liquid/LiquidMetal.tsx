@@ -26,11 +26,13 @@ type Props = {
   /** For long strips: how wide (as a multiple of the height) one run of the metal's pattern is
    * before it repeats. Without it, one run is stretched across the whole width. */
   band?: number;
+  /** Bevel this one before shapes that asked earlier (it's on screen straight away). */
+  first?: boolean;
 };
 
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-export default function LiquidMetal({ source, className, play, delay = 0, tintMix = 0.35, params, onReady, stir, band = 0 }: Props) {
+export default function LiquidMetal({ source, className, play, delay = 0, tintMix = 0.35, params, onReady, stir, band = 0, first = false }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [map, setMap] = useState<HeightMap | null>(null);
   const [failed, setFailed] = useState(false);
@@ -40,7 +42,7 @@ export default function LiquidMetal({ source, className, play, delay = 0, tintMi
 
   useEffect(() => {
     let live = true;
-    loadHeightMap(source)
+    loadHeightMap(source, first)
       .then((m) => live && setMap(m))
       .catch(() => live && setFailed(true));
     return () => {

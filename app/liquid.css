@@ -37,7 +37,10 @@
   box-sizing: border-box;
 }
 
+/* The design is light only: "only light" stops phones in dark mode (Chrome's auto-dark, Samsung
+   Internet) from inverting the paper, the glass and the ink. */
 html {
+  color-scheme: only light;
   background: #ffffff;
   color: var(--ink);
   font-family: var(--body);
@@ -407,7 +410,7 @@ html.no-glass .glass {
 
 /* Top: me in a few words, on white brushed-silver tape. Bottom: a welcome, on a strip of glass. */
 .tape-tools {
-  top: 3vh;
+  top: 3svh;
   rotate: 3deg;
   background: linear-gradient(100deg, #e4e7e4 0%, #fbfbfa 18%, #eef0ee 38%, #fbfbfa 58%, #e4e7e4 78%, #fbfbfa 100%);
   color: var(--accent);
@@ -422,7 +425,7 @@ html.no-glass .glass {
 }
 
 .tape-about {
-  bottom: 7vh;
+  bottom: 7svh;
   rotate: -3deg;
   color: var(--accent);
   background: linear-gradient(150deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
@@ -475,16 +478,16 @@ html.no-glass .glass {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(8px, 1.5vh, 16px);
+  gap: clamp(8px, 1.5svh, 16px);
   width: 100%;
-  margin-top: -2vh;
+  margin-top: -2svh;
   text-align: center;
 }
 
 .splash-face-wrap {
   position: relative;
-  width: clamp(130px, 22vh, 220px);
-  margin: clamp(6px, 1.5vh, 16px) 0 0;
+  width: clamp(130px, 22svh, 220px);
+  margin: clamp(6px, 1.5svh, 16px) 0 0;
 }
 
 .splash-face-wrap .face-slot {
@@ -517,11 +520,11 @@ html.no-glass .glass {
    run under the glass; the glass bends it). */
 .splash-stage {
   position: relative;
-  margin-top: calc(clamp(130px, 22vh, 220px) * -0.5);
+  margin-top: calc(clamp(130px, 22svh, 220px) * -0.5);
 }
 
 .splash-name-slot {
-  width: min(96vw, 1560px, 50vh * var(--name-ar));
+  width: min(96vw, 1560px, 50svh * var(--name-ar));
 }
 
 /* Small spaced-caps labels pinned beside things: "drag me", "scroll". */
@@ -580,7 +583,7 @@ html.no-glass .glass {
 /* On the splash after a replay: just above the portrait. */
 .splash-scroll {
   position: absolute;
-  inset: auto 0 calc(100% + clamp(4px, 1vh, 12px));
+  inset: auto 0 calc(100% + clamp(4px, 1svh, 12px));
   width: max-content;
   margin-inline: auto;
   opacity: 0.4;
@@ -602,7 +605,7 @@ html.no-glass .glass {
   position: absolute;
   z-index: 31;
   left: 50%;
-  bottom: clamp(104px, 15vh, 140px);
+  bottom: clamp(104px, 15svh, 140px);
   translate: -50% 0;
   opacity: clamp(0, 0.4 - var(--hp) * 6, 0.4);
   pointer-events: none;
@@ -628,24 +631,24 @@ html.no-glass .glass {
 
 /* "welcome to my portfolio / peel me": the sticker you peel off to get in (PeelSticker.tsx). */
 /* The peel-me sticker sits square on the middle of the bottom tape (whose middle is 25px above its
-   bottom edge, 7vh up from the screen's). */
+   bottom edge, 7svh up from the screen's). */
 .splash-peel {
   position: absolute;
   left: 50%;
-  bottom: calc(7vh + 25px);
+  bottom: calc(7svh + 25px);
   translate: -50% 50%;
 }
 
 @media (max-width: 699px) {
   .splash-peel {
-    top: calc(87vh + 25px);
+    top: calc(84svh + 25px);
     bottom: auto;
     translate: -50% -50%;
   }
 }
 
 .peel-sticker {
-  --size: clamp(104px, 14vh, 140px);
+  --size: clamp(104px, 14svh, 140px);
   position: relative;
   display: block;
   border-radius: 50%; /* round to the pointer too, not just to the eye */
@@ -660,7 +663,7 @@ html.no-glass .glass {
   user-select: none;
   pointer-events: auto;
   rotate: -6deg;
-  animation: peel-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.9s both;
+  animation: peel-in 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.3s both;
 }
 
 .splash:not(.is-ready) .peel-sticker {
@@ -714,7 +717,7 @@ html.no-glass .glass {
 }
 
 .peel-label {
-  font: 800 clamp(15px, 2vh, 19px) / 1.02 var(--display);
+  font: 800 clamp(15px, 2svh, 19px) / 1.02 var(--display);
   text-align: center;
 }
 
@@ -737,7 +740,7 @@ html.no-glass .glass {
 /* Peeled right off: it flies away as the splash gives way to the site. */
 .peel-sticker.is-peeled {
   pointer-events: none;
-  translate: var(--fly-x, 0) var(--fly-y, -40vh);
+  translate: var(--fly-x, 0) var(--fly-y, -40svh);
   rotate: 40deg;
   opacity: 0;
   transition:
@@ -874,50 +877,50 @@ html.no-glass .glass {
 .drag-sticker-0 {
   --r: -8deg;
   left: 6vw;
-  top: 27vh;
+  top: 27svh;
 }
 
 .drag-sticker-1 {
   --r: 6deg;
   right: 7vw;
-  top: 19vh;
+  top: 19svh;
 }
 
 .drag-sticker-2 {
   --r: 4deg;
   left: 5vw;
-  top: 78vh;
+  top: 78svh;
 }
 
 /* Narrower screens: the name takes more of the width, so the lower pair drops below it. */
 @media (min-width: 700px) and (max-width: 1100px) {
   .drag-sticker-2 {
-    top: 79vh;
+    top: 79svh;
   }
 }
 
 @media (max-width: 699px) {
   .tape-tools {
-    top: 2vh;
+    top: 2svh;
   }
 
   .tape-about {
-    top: 87vh;
+    top: 84svh;
     bottom: auto;
   }
 
   /* Portrait on top, the name clear underneath it at nearly full width. */
   .splash-face-wrap {
-    width: min(48vw, 24vh, 200px);
+    width: min(48vw, 22svh, 200px);
   }
 
   .splash {
     place-items: start center;
-    padding-top: 11vh;
+    padding-top: 11svh;
   }
 
   .splash-stage {
-    margin-top: 2vh;
+    margin-top: 2svh;
   }
 
   .splash-name-slot {
@@ -934,22 +937,22 @@ html.no-glass .glass {
 
   .drag-sticker-0 {
     left: 4vw;
-    top: 61vh;
+    top: 61.5svh;
   }
 
   .drag-sticker-1 {
     right: 4vw;
-    top: 68vh;
+    top: 67.5svh;
   }
 
   .drag-sticker-2 {
     right: auto;
     left: 8vw;
-    top: 75vh;
+    top: 73.5svh;
   }
 
   .peel-sticker {
-    --size: 108px;
+    --size: min(108px, 17svh);
   }
 }
 

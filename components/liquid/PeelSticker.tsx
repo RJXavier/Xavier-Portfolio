@@ -264,7 +264,7 @@ export default function PeelSticker({ ring, label, ariaLabel, onPeeled, ready = 
       data-lens
     >
       <span className="peel-base" ref={base}>
-        {metal && <LiquidMetal className="peel-metal" source={DISC} tintMix={0.18} params={DISC_PARAMS} />}
+        {metal && <LiquidMetal className="peel-metal" source={DISC} first tintMix={0.18} params={DISC_PARAMS} />}
         <svg viewBox="0 0 140 140" aria-hidden="true">
           <defs>
             <path id={id} d="M70,70 m-53,0 a53,53 0 1,1 106,0 a53,53 0 1,1 -106,0" />
