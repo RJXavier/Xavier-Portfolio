@@ -175,7 +175,8 @@ export function useInViewOnce<T extends Element>(margin = "0px 0px -15% 0px") {
 export function SplitText({ text, offset = 0 }: { text: string; offset?: number }) {
   let n = offset;
   return (
-    <span className="split" aria-label={text}>
+    <span className="split">
+      <span className="sr-only">{text}</span>
       {text.split(" ").map((word, w) => (
         <span className="word" key={w} aria-hidden="true">
           {[...word].map((ch, i) => (
@@ -267,7 +268,7 @@ export function SlidingPill<T extends string>({
 
   const Tag = as;
   return (
-    <div ref={wrap} className={`sliding ${className ?? ""}`} role={as === "button" ? "tablist" : undefined} aria-label={label}>
+    <div ref={wrap} className={`sliding ${className ?? ""}`} role={as === "button" ? "group" : undefined} aria-label={as === "button" ? label : undefined}>
       <Glass className="sliding-blob" radius="pill" tint={0.55} warp={0.35} strength={0.8} style={blob} />
       {items.map((it) => (
         <Tag
@@ -276,7 +277,7 @@ export function SlidingPill<T extends string>({
           className={`sliding-item${active === it.id ? " is-active" : ""}`}
           {...(as === "a"
             ? { href: `#${it.id}`, "aria-current": active === it.id ? "true" : undefined }
-            : { type: "button", role: "tab", "aria-selected": active === it.id, onClick: () => onPick?.(it.id) })}
+            : { type: "button", "aria-pressed": active === it.id, onClick: () => onPick?.(it.id) })}
         >
           {it.label}
         </Tag>

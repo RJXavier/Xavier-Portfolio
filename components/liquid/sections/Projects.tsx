@@ -3,11 +3,12 @@
 /*
  * Work: the section pins to the screen and vertical scrolling slides a track of glass cards
  * sideways. Cards swell as they pass the middle and lean with scroll speed. On narrow screens it
- * becomes a normal swipeable row.
+ * becomes a normal swipeable row. Clicking a card flips it open (ProjectFlip.tsx).
  */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Glass from "../Glass";
+import ProjectFlip from "../ProjectFlip";
 import { ArrowOut, SectionHead, SlidingPill } from "../ui";
 import { LATEST_COUNT, PROJECT_FILTERS, PROJECTS, type Project } from "@/lib/portfolio";
 import { liquid } from "@/lib/liquid/store";
@@ -65,6 +66,7 @@ export default function Projects() {
   const bar = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(1);
   const countRef = useRef(1);
+  const [open, setOpen] = useState<{ p: Project; from: HTMLElement } | null>(null);
 
   // Size the section so its scroll length equals the track's overflow.
   useEffect(() => {
@@ -162,6 +164,12 @@ export default function Projects() {
                 <div className={`project-shot tone-wash-${p.tone}${p.screens ? " has-phones" : ""}`}>
                   <Shot p={p} />
                   {p.badge && <span className="project-badge">{p.badge}</span>}
+                  <span className="project-turn" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5" />
+                    </svg>
+                    flip
+                  </span>
                 </div>
                 <div className="project-body">
                   <div className="project-meta">
@@ -172,7 +180,18 @@ export default function Projects() {
                       </span>
                     ))}
                   </div>
-                  <h3>{p.title}</h3>
+                  {/* The button's hit area is stretched over the whole card in CSS. */}
+                  <h3>
+                    <button
+                      type="button"
+                      className="project-open"
+                      aria-haspopup="dialog"
+                      onClick={(e) => setOpen({ p, from: e.currentTarget.closest<HTMLElement>(".project-card")! })}
+                    >
+                      {p.title}
+                      <span className="sr-only">, see details</span>
+                    </button>
+                  </h3>
                   <p className="project-summary">{p.summary}</p>
                   <p className="project-stack">{p.stack}</p>
                   <div className="project-foot">
@@ -209,6 +228,8 @@ export default function Projects() {
           </Glass>
         </div>
       </div>
+
+      {open && <ProjectFlip key={open.p.id} p={open.p} from={open.from} media={<Shot p={open.p} />} onClosed={() => setOpen(null)} />}
     </section>
   );
 }

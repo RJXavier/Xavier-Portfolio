@@ -11,8 +11,8 @@
  *  - the plane turns and drifts with scroll progress and the pointer.
  * The canvas keeps its drawing buffer so the glass layer can sample it as a texture.
  *
- * Without WebGL (or if the gradient fails), it draws nothing and the CSS backdrop (.bg-fallback)
- * underneath shows instead, rather than taking the page down with it.
+ * Without WebGL (or if the gradient fails), it draws nothing and the still gradient underneath
+ * (Backdrop.tsx, which also decides when to load this) shows instead.
  */
 
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";

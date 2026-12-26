@@ -85,7 +85,7 @@ export default function Contact() {
       </div>
 
       <p className="contact-lead" data-reveal>
-        Open to full-time roles in software engineering, IT support and data.
+        Open to full-time roles in software engineering and IT support.
         <br />
         Got a role, a project or a question? Drop me a line.
       </p>

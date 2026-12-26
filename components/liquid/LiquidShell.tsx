@@ -2,7 +2,7 @@
 
 /*
  * Page-wide plumbing for the liquid design:
- *  - the shader-gradient background and the shared glass layers above it,
+ *  - the background (Backdrop.tsx) and the shared glass layers above it,
  *  - the splash screen, and the "actor" (the liquid-metal name) that is
  *    shared between the splash and the hero: entering flies them from their splash spots to their
  *    hero spots, so the splash turns into the page instead of being swapped for it,
@@ -10,8 +10,8 @@
  *  - a small glass lens that trails the pointer on desktop.
  */
 
-import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
+import Backdrop from "./Backdrop";
 import { useGlass } from "./Glass";
 import LiquidMetal from "./LiquidMetal";
 import PeelSticker from "./PeelSticker";
@@ -21,8 +21,6 @@ import { startGlassLayer } from "@/lib/liquid/glass";
 import { liquid, setPalette, startLiquidStore, type PaletteName } from "@/lib/liquid/store";
 import { clamp, damp, onTick } from "@/lib/liquid/ticker";
 import { PROFILE } from "@/lib/portfolio";
-
-const GradientCanvas = dynamic(() => import("./GradientCanvas"), { ssr: false });
 
 const SEEN_KEY = "xavier-splash-seen";
 
@@ -37,11 +35,13 @@ export default function LiquidShell({ children }: { children: React.ReactNode })
   const [nameReady, setNameReady] = useState(false);
   // True when the splash was brought back from the site, so it can offer a way back.
   const [replayed, setReplayed] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const leaveTimer = useRef(0);
 
   // Start the store and the glass layers, and decide whether the splash plays.
   useEffect(() => {
     startLiquidStore();
+    setMounted(true);
     const stopBase = glassHost.current ? startGlassLayer(glassHost.current, "base") : () => {};
     const stopTop = glassTop.current ? startGlassLayer(glassTop.current, "overlay") : () => {};
     const root = document.documentElement;
@@ -98,7 +98,15 @@ export default function LiquidShell({ children }: { children: React.ReactNode })
     return () => window.removeEventListener("liquid:replay", replay);
   }, [replay]);
 
-  // The first time, the only way in is peeling the welcome sticker. Back on the splash after a
+  // Escape always leaves the splash.
+  useEffect(() => {
+    if (entered) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && enter();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [entered, enter]);
+
+  // The first time, the way in is peeling the welcome sticker (or skipping). Back on the splash after a
   // replay, scrolling (either way), a swipe or a key takes you back to the site.
   useEffect(() => {
     if (entered || !replayed) return;
@@ -160,8 +168,7 @@ export default function LiquidShell({ children }: { children: React.ReactNode })
 
   return (
     <>
-      <div className="bg-fallback" aria-hidden="true" />
-      <GradientCanvas />
+      <Backdrop ready={nameReady} />
       <div ref={glassHost} className="glass-host" aria-hidden="true" />
       <div ref={glassTop} className="glass-host glass-host-top" aria-hidden="true" />
 
@@ -172,7 +179,10 @@ export default function LiquidShell({ children }: { children: React.ReactNode })
 
       <CursorLens />
 
-      <div className="site">{children}</div>
+      {/* While the splash is up the page behind it is out of reach of the keyboard too. */}
+      <div className="site" inert={mounted && !entered}>
+        {children}
+      </div>
     </>
   );
 }
@@ -638,6 +648,12 @@ function Splash({
           />
         </div>
         <SplashStickers leaving={entered} />
+        {/* For anyone in a hurry: there from the first paint, before the lettering is ready. */}
+        {!replayed && (
+          <button type="button" className="splash-skip" onClick={onEnter}>
+            skip intro <b aria-hidden="true">→</b>
+          </button>
+        )}
       </div>
     </>
   );

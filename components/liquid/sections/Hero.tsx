@@ -2,7 +2,7 @@
 
 /*
  * Hero, as a gig poster on grid paper: the full name in liquid metal, blown up past both edges of
- * the screen, the fogged-glass portrait over it, the three roles stuck on in its gaps as glass
+ * the screen, the fogged-glass portrait over it, the roles stuck on in its gaps as glass
  * stickers you can drag around, four pencilled notes with arrows in the corners, a pair of glass
  * bubbles under it that pop and carry you to the work and to contact, and a glass ribbon along the
  * bottom with a welcome.
@@ -26,8 +26,8 @@ const ROLES = PROFILE.role.split(" · ");
 
 // Where each role sticker starts, in % of the name's box (its top-left corner), its tilt, and how
 // fast it drifts when you scroll (parallax). Scattered, but only in gaps in the lettering: above
-// "xavier" between the dots of the j and the i, and in the band between the two lines either side
-// of the portrait.
+// "xavier" between the dots of the j and the i, and in the band between the two lines, right of the
+// portrait (the third spot, left of it, is free for a third role).
 const STICKERS = [
   { x: 34, y: -1.5, r: -7, speed: -10 },
   { x: 73, y: 44.5, r: 9, speed: -18 },
@@ -121,7 +121,7 @@ export default function Hero() {
               </div>
             ))}
             {PROFILE.resume && (
-              <a href={PROFILE.resume} className="poster-badge badge-paper pop" style={{ "--x": "-31vw", "--r": "-6deg", "--i": 5 } as CSSProperties} download>
+              <a href={PROFILE.resume} className="poster-badge badge-paper pop" style={{ "--x": "9vw", "--r": "7deg", "--dy": "-12px", "--i": 5 } as CSSProperties} download>
                 <BadgeFace ring="download ✦ download ✦ download ✦ " label="resume" />
               </a>
             )}

@@ -11,7 +11,7 @@ import "./liquid.css";
 export const metadata: Metadata = {
   title: "xavier. | Raj Xavier Rozario",
   description:
-    "Portfolio of Raj Xavier Rozario, software engineer, IT support and data analyst: projects, skills, certifications and experience.",
+    "Portfolio of Raj Xavier Rozario, software engineer and IT support: projects, skills, certifications and experience.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#ffffff", colorScheme: "only light" };

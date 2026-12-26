@@ -96,10 +96,14 @@ a {
    Background layers
    -------------------------------------------------------------------------- */
 
-.bg-fallback {
+/* The still gradient: a tiny canvas stretched over the screen (Backdrop.tsx), and before it has
+   drawn, the same thing in CSS. */
+.bg-still {
   position: fixed;
   inset: 0;
   z-index: -3;
+  width: 100%;
+  height: 100%;
   background:
     radial-gradient(60% 70% at 15% 20%, #eef4ef 0%, transparent 60%),
     radial-gradient(60% 70% at 85% 30%, #edf0f1 0%, transparent 60%),
@@ -598,6 +602,33 @@ html.no-glass .glass {
 .splash-scroll:hover,
 .splash-scroll:focus-visible {
   opacity: 0.8;
+}
+
+/* The way past the splash, in the bottom corner. */
+.splash-skip {
+  position: absolute;
+  right: clamp(10px, 2vw, 28px);
+  bottom: clamp(6px, 1.2svh, 14px);
+  z-index: 2;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: 800 14px/1 var(--body);
+  color: var(--ink);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.4s ease;
+}
+
+.splash-skip:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.splash.is-leaving .splash-skip {
+  opacity: 0;
 }
 
 /* The hero's: under the poster, gone as soon as you start scrolling (--hp is scroll progress). */
@@ -1853,9 +1884,10 @@ html.entered .ribbon.pop {
   }
 
   .poster-links {
+    --round: min(104px, 27vw); /* three across, clear of the screen's edges */
     display: flex;
     justify-content: center;
-    gap: 34px;
+    gap: 14px;
   }
 
   .poster-badge,
@@ -1863,12 +1895,12 @@ html.entered .ribbon.pop {
     position: relative;
     left: auto;
     top: auto;
-    width: 104px;
+    width: var(--round);
     font-size: 13px;
   }
 
   .bubble-pos {
-    --bubble: 104px;
+    --bubble: var(--round);
   }
 
   .hero-meta {
@@ -2292,6 +2324,343 @@ html.entered .ribbon.pop {
   background: var(--ink);
   transform-origin: left;
   transform: scaleX(0.04);
+}
+
+/* The "flip" cue in a card's corner; the whole card is the button (.project-open's ::after). */
+.project-turn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 16px -8px rgba(20, 35, 28, 0.5);
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.project-turn svg {
+  color: var(--accent);
+  transition: rotate 0.7s var(--ease-liquid);
+}
+
+.project-card:hover .project-turn svg {
+  rotate: 180deg;
+}
+
+.project-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.project-open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 32px;
+}
+
+.project-open:focus-visible {
+  outline: none;
+}
+
+.project-open:focus-visible::after {
+  outline: 2.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.project-links {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   A project flipped open (ProjectFlip.tsx)
+   -------------------------------------------------------------------------- */
+
+/* The page holds still behind it. The scrollbar's space is kept, so nothing shifts sideways. */
+html.is-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  background: #dfe5df;
+}
+
+.flip {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: none;
+  color: var(--ink);
+  perspective: 2200px;
+}
+
+.flip[open] {
+  display: grid;
+  place-items: center;
+}
+
+.flip::backdrop {
+  background: none;
+}
+
+.flip-veil {
+  position: absolute;
+  inset: 0;
+  background: rgba(214, 222, 215, 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.flip-card {
+  position: relative;
+  width: min(1080px, 92vw);
+  height: min(770px, 88dvh);
+  transform-style: preserve-3d;
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-front {
+  left: 50%;
+  top: 50%;
+}
+
+.flip .flip-front .project-card {
+  background: #f4f6f3;
+}
+
+.flip-back {
+  inset: 0;
+  border-radius: 32px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #ffffff, #f3f6f2 60%, #f8f5ef);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.9),
+    0 60px 90px -40px rgba(20, 35, 28, 0.5);
+}
+
+.flip-card.is-open {
+  transform-style: flat;
+}
+
+.flip-card.is-open .flip-front {
+  display: none;
+}
+
+.flip-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 44px);
+  height: 100%;
+  padding: clamp(20px, 2.4vw, 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.flip-scroll:focus-visible {
+  outline-offset: -4px;
+  border-radius: 32px;
+}
+
+.flip-side {
+  align-self: start;
+}
+
+.flip-facts {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin: 24px 4px 0;
+}
+
+.flip-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.flip-facts dd {
+  margin: 0;
+  font: 800 clamp(20px, 2vw, 28px) / 1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.flip-facts dt {
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+.flip-meta {
+  margin: 6px 56px 0 0;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.flip-main h3 {
+  margin: 10px 40px 0 0;
+  font: 800 clamp(26px, 3.2vw, 44px) / 1.05 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.flip-main h4 {
+  margin: 24px 0 6px;
+  font: 600 15px/1.2 var(--display);
+  color: var(--accent);
+}
+
+.flip-main p,
+.flip-did {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.flip-main h4 + p {
+  margin: 0;
+}
+
+.flip-did,
+.flip-tools {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flip-did li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.flip-did li + li {
+  margin-top: 6px;
+}
+
+.flip-did li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.flip-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.flip-tools li {
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(31, 90, 61, 0.09);
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+
+.flip-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.flip-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.flip-links a:hover {
+  background: var(--ink);
+}
+
+.flip-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 8px 20px -8px rgba(20, 35, 28, 0.5);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.flip-close:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 819px) {
+  .flip-card {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 40px);
+  }
+
+  .flip-scroll {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 14px;
+    padding: 14px 14px 28px;
+  }
+
+  .flip-main {
+    padding: 0 8px;
+  }
+
+  .flip-meta,
+  .flip-main h3 {
+    margin-right: 0;
+  }
+
+  .flip-facts {
+    margin-top: 18px;
+  }
 }
 
 /* --------------------------------------------------------------------------

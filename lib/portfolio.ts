@@ -17,9 +17,9 @@ export type Link = { label: string; href: string };
 
 export const PROFILE = {
   name: "Raj Xavier Rozario",
-  role: "Software Engineer · IT Support · Data Analyst", // each one becomes a sticker
+  role: "Software Engineer · IT Support", // each one becomes a sticker
   photo: "/images/profile.jpg", // behind the fogged glass portrait
-  resume: "", // e.g. "/resume.pdf"; the résumé sticker and button only show once this is set
+  resume: "/resume.pdf", // in public/; the résumé sticker and button only show once this is set
   email: "rajrozario2024@gmail.com",
   github: "https://github.com/RJXavier",
   // Me in a few words, for the splash's top tape.
@@ -102,7 +102,16 @@ export type Project = {
   screens?: string[]; // phone screenshots, shown side by side in place of `image`
   imageFit?: "cover" | "contain"; // contain for diagrams that mustn't be cropped
   summary: string;
+  details: ProjectDetails;
   links: Link[];
+};
+
+/** The back of a project's card, shown when it's flipped open. */
+export type ProjectDetails = {
+  about: string; // what it is
+  did: string[]; // what I did
+  tools: string[];
+  facts?: { value: string; label: string }[]; // up to three numbers worth knowing
 };
 
 export const PROJECT_FILTERS: { id: "latest" | Category | "all"; label: string }[] = [
@@ -126,7 +135,7 @@ export const PROJECTS: Project[] = [
     id: "pet-mart",
     title: "Pet-Mart",
     stack: "Next.js · TypeScript",
-    role: "developer · team of 2",
+    role: "developer · team of 3",
     year: "2026",
     tone: "pink",
     categories: ["web"],
@@ -134,6 +143,21 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/pet-mart.webp",
     summary:
       "Began as a uni project and grew into a pet adoption and supplies store with dog profiles, a cart, checkout and an admin dashboard.",
+    details: {
+      about:
+        "What started as a university project between three people became a full site for PetMart, a shop that rehomes dogs and sells what they need. Visitors can filter dogs by size and send an adoption request, or fill a cart with supplies and check out. Staff get a dashboard for orders and requests.",
+      did: [
+        "Co-built the site with two teammates, turning our university project into a Next.js store.",
+        "Worked on the dog store with its adoption requests, and the product store with a cart on every page.",
+        "Worked on the order and delivery maths, with automated tests, and a staff dashboard.",
+        "Gave it a look and motion of its own, so it doesn't feel like every other online shop.",
+      ],
+      tools: ["Next.js", "React", "TypeScript", "CSS", "localStorage"],
+      facts: [
+        { value: "4", label: "pages: home, dogs, shop, admin" },
+        { value: "$79", label: "free delivery line, tested" },
+      ],
+    },
     links: [{ label: "code", href: `${GH}/Pet-Mart` }],
   },
   {
@@ -147,6 +171,22 @@ export const PROJECTS: Project[] = [
     screens: ["/images/projects/jets8-log.webp", "/images/projects/jets8-graph.webp"],
     summary:
       "An Android gym tracker. Log workouts, chase personal records and watch progress on hand-drawn charts.",
+    details: {
+      about:
+        "A gym tracker for Android that works completely offline, with no account and no ads. It began as a plain set logger I needed for myself, with one rule: logging a set should take seconds, with one hand, mid-workout.",
+      did: [
+        "Designed and built the whole app on my own, from HTML mockups to the finished screens.",
+        "Built the daily log, routines, a rest timer and progression hints that suggest the next weight to try.",
+        "Drew the charts and the muscle heatmap by hand on Canvas instead of using a chart library.",
+        "Kept everything in a local Room database, with CSV export and import and tested migrations.",
+      ],
+      tools: ["Kotlin", "Jetpack Compose", "Room", "Canvas", "JUnit", "Android Studio"],
+      facts: [
+        { value: "180", label: "built-in exercises" },
+        { value: "11", label: "backgrounds to pick from" },
+        { value: "0", label: "internet permissions" },
+      ],
+    },
     links: [{ label: "code", href: `${GH}/JETS8` }],
   },
   {
@@ -160,6 +200,22 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/little-acre-farm.webp",
     summary:
       "A cozy farming game in Godot. Seasons, weather, crops, a small economy and save files.",
+    details: {
+      about:
+        "A cosy top-down farming game. Till, plant, water and harvest through the seasons, chop trees, mine ore, craft and sell your harvest in town, then sleep and do it again.",
+      did: [
+        "Ported my unfinished Unity prototype to Godot 4 and fixed its bugs.",
+        "Built the full farming loop: calendar, seasons, weather, energy and crops that only grow when watered.",
+        "Added an economy with a shop and an overnight shipping bin, plus crafting, chests and a working smelter.",
+        "Wrote a save system that keeps the whole world in one readable JSON file.",
+      ],
+      tools: ["Godot 4", "C#", ".NET", "JSON saves"],
+      facts: [
+        { value: "6", label: "crops to grow" },
+        { value: "4", label: "seasons of 28 days" },
+        { value: "2", label: "hand-built areas" },
+      ],
+    },
     links: [
       { label: "play demo", href: `${GH}/Little_Acre_GODOT/releases` },
       { label: "code", href: `${GH}/Little_Acre_GODOT` },
@@ -177,6 +233,21 @@ export const PROJECTS: Project[] = [
     screens: ["/images/projects/snapdish-snap.webp", "/images/projects/snapdish-recom.webp"],
     summary:
       "Snap your fridge and get recipes ranked for you. Built the matching engine and dietary filters. Master's capstone.",
+    details: {
+      about:
+        "A phone app that turns a photo of your ingredients into recipes ranked for you. A detection model spots what's in the photo, then the backend scores every recipe that fits your diet. My Master's capstone, built in a team of six.",
+      did: [
+        "Built the matching engine in Python and FastAPI that scores recipes against the ingredients you have.",
+        "Contributed to the recommendation pipeline, which combines rule-based filters with what you've picked, saved and viewed.",
+        "Connected recipe data such as prep time, difficulty and cuisine to the API.",
+      ],
+      tools: ["Python", "FastAPI", "SQLAlchemy", "MySQL", "Pandas", "scikit-learn", "YOLOv10", "Flutter"],
+      facts: [
+        { value: "90/100", label: "High Distinction" },
+        { value: "499", label: "recipes to match" },
+        { value: "12", label: "ingredients recognised" },
+      ],
+    },
     links: [{ label: "code", href: `${GH}/SnapDish` }],
   },
   {
@@ -190,13 +261,29 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/fly-with-me-home.webp",
     summary:
       "A travel agency site with tour packages, online booking, customer accounts, an admin dashboard, and language and currency switching.",
+    details: {
+      about:
+        "A full travel agency site in plain HTML, CSS and JavaScript, with no framework and no build step. You can search packages and Bali stays, check live availability and book in four steps.",
+      did: [
+        "Built the package search, with filters for price, duration, rating and style that are kept in the URL.",
+        "Built the booking flow, customer accounts and a wishlist.",
+        "Made an admin dashboard with booking status, CSV export and a package editor.",
+        "Added currency and language switching, keyboard support, and cut the images from about 15 MB to 2.5 MB.",
+      ],
+      tools: ["HTML", "CSS", "JavaScript", "localStorage", "WebP"],
+      facts: [
+        { value: "4", label: "step booking" },
+        { value: "3", label: "languages" },
+        { value: "4", label: "currencies" },
+      ],
+    },
     links: [{ label: "code", href: `${GH}/Fly-With-Me` }],
   },
   {
     id: "signvision",
     title: "SignVision",
     stack: "Python · TensorFlow · MobileNetV2 · BiLSTM",
-    role: "co-author · bachelor's capstone",
+    role: "project lead · team of 3 · bachelor's capstone",
     year: "2023",
     tone: "pink",
     categories: ["ai", "papers"],
@@ -205,6 +292,21 @@ export const PROJECTS: Project[] = [
     imageFit: "contain",
     summary:
       "Recognises Bangla Sign Language words in video with a MobileNetV2 + BiLSTM model. The code behind our paper.",
+    details: {
+      about:
+        "A model that recognises Bangla Sign Language words from ordinary video. One network reads each frame and a second follows how the signs move over time. It's the model behind our paper, which compares it with two others.",
+      did: [
+        "Led a team of three on our bachelor's capstone, from recording signers to testing the final model.",
+        "Captured footage and curated our own 200-word dataset.",
+        "Developed and trained the model, which pairs MobileNetV2 with two bidirectional LSTMs.",
+        "Co-wrote the paper, and later moved the code to current TensorFlow with tests.",
+      ],
+      tools: ["Python", "TensorFlow", "Keras", "MobileNetV2", "BiLSTM", "OpenCV"],
+      facts: [
+        { value: "93%", label: "on 100 words, in the paper" },
+        { value: "85%", label: "on 200 words, in the paper" },
+      ],
+    },
     links: [
       { label: "paper", href: `${GH}/Bangla-Sign-Language-Recognition-Model/blob/main/JAIR_Sign_Revised.pdf` },
       { label: "code", href: `${GH}/Bangla-Sign-Language-Recognition-Model` },
@@ -214,7 +316,7 @@ export const PROJECTS: Project[] = [
     id: "rice",
     title: "Rice Disease Detection",
     stack: "Python · CNN · InceptionV3 · EfficientNet",
-    role: "co-author · ICTCS 2022, Springer",
+    role: "model development · ICTCS 2022, Springer",
     year: "2023",
     tone: "lime",
     categories: ["ai", "papers"],
@@ -222,6 +324,21 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/rice-disease.jpg",
     summary:
       "Spots diseases in 3,355 rice leaf photos with three deep learning models. EfficientNet led at 72.5% accuracy.",
+    details: {
+      about:
+        "Research into spotting rice diseases from photos of the leaves, so a problem in the field can be identified early. We trained three deep learning models on the same photos and compared them.",
+      did: [
+        "Co-authored the paper, presented at ICTCS 2022 and published by Springer.",
+        "Developed the deep learning models: a CNN, InceptionV3 and EfficientNet.",
+        "Modified and trained them on the leaf photos, so they could be compared side by side.",
+      ],
+      tools: ["Python", "CNN", "InceptionV3", "EfficientNet"],
+      facts: [
+        { value: "3,355", label: "leaf photos" },
+        { value: "72.5%", label: "best model's accuracy" },
+        { value: "3", label: "models compared" },
+      ],
+    },
     links: [{ label: "paper", href: "https://link.springer.com/chapter/10.1007/978-981-19-9638-2_20" }],
   },
   {
@@ -235,6 +352,17 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/platformer.jpg",
     summary:
       "Modular scripts for a 2D Unity platformer: wall grabs, enemy AI, collectibles, scoring and FMOD sound.",
+    details: {
+      about:
+        "A small 2D platformer in Unity, built from modular scripts so each piece can be reused in another level or another game.",
+      did: [
+        "Wrote the player movement, including wall grabs, and the camera behaviour.",
+        "Scripted enemy AI, collectibles, pickups, health and scoring.",
+        "Set up the menus, scene transitions, level events and a parallax background.",
+        "Added the sound effects and music through FMOD.",
+      ],
+      tools: ["Unity", "C#", "FMOD", "Cinemachine", "TextMesh Pro"],
+    },
     links: [{ label: "code", href: `${GH}/Mountainside-Adventure-Platformer` }],
   },
   {
@@ -248,13 +376,24 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/weather.jpg",
     summary:
       "An Android weather app with your local forecast, city search and saved favourite cities.",
+    details: {
+      about:
+        "An Android weather app that shows the conditions where you are or in any city you search for, and remembers your favourites.",
+      did: [
+        "Pulled live weather from an API with Retrofit: temperature, humidity, pressure and wind.",
+        "Added location detection and city search.",
+        "Saved favourite cities in a local Room database.",
+        "Built the interface with fragments, a navigation drawer and data binding.",
+      ],
+      tools: ["Kotlin", "Retrofit", "Room", "Data Binding", "XML", "Android Studio"],
+    },
     links: [{ label: "code", href: `${GH}/weather-app-android` }],
   },
   {
     id: "yolo",
     title: "YOLO Vehicle Recognition",
     stack: "Python · YOLOv5 · deep learning",
-    role: "co-author · IJACSA, 2022",
+    role: "data & testing · IJACSA, 2022",
     year: "2022",
     tone: "navy",
     categories: ["ai", "papers"],
@@ -262,6 +401,20 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/yolo-vehicles.jpg", // IJACSA journal cover
     summary:
       "Compared three YOLOv5 sizes on a large dataset of South Asian vehicles, rickshaws included. The large model came out on top.",
+    details: {
+      about:
+        "Research into recognising the vehicles that fill South Asian roads, which most public datasets leave out. Recognising them reliably is a step towards smarter traffic systems.",
+      did: [
+        "Co-authored the paper, published in IJACSA in 2022.",
+        "Cleaned and pre-processed the dataset of South Asian vehicles.",
+        "Tested the model on it.",
+        "Visualised the data for the paper.",
+      ],
+      tools: ["Python", "YOLOv5", "Deep learning"],
+      facts: [
+        { value: "3", label: "model sizes compared" },
+      ],
+    },
     links: [{ label: "paper", href: "https://doi.org/10.14569/IJACSA.2022.01309100" }],
   },
   {
@@ -274,6 +427,17 @@ export const PROJECTS: Project[] = [
     image: "/images/projects/library-system.jpg",
     summary:
       "A desktop library manager with separate admin and manager modes, built on an Oracle database following a Waterfall process.",
+    details: {
+      about:
+        "A desktop app for running a library: the catalogue, the lending and the people who manage it.",
+      did: [
+        "Built separate logins for admins and managers, each with their own tools.",
+        "Added book search, lending, and adding, editing and removing titles.",
+        "Connected it to an Oracle database and handled errors along the way.",
+        "Followed the Waterfall process from requirements to testing.",
+      ],
+      tools: ["C#", ".NET", "Oracle DB"],
+    },
     links: [{ label: "code", href: `${GH}/library-system-csh` }],
   },
 ];
